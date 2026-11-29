@@ -18,6 +18,10 @@
 - Новий Закон про ОСЦПВ № 3720-IX (з 01.01.2025): ліміт за майно 250 000 грн на потерпілого; рішення страховика 60/90 днів; заява про виплату — 1 рік (майно), 3 роки (здоров’я); пряме врегулювання (ст. 19).
 - Ч. 1 ст. 233 КЗпП: тримісячний строк для вимог про зарплату визнано неконституційним (Рішення КСУ № 1-р/2025 від 11.12.2025).
 - Судовий збір 2026: прожитковий мінімум 3 328 грн.
+- Позовна давність: п. 19 Прикінцевих положень ЦК (зупинення на час війни) виключено Законом № 4434-IX; з 04.09.2025 давність знову спливає.
+- Судовий наказ за договором (п. 7 ч. 1 ст. 161 ЦПК) — лише проти юридичної особи чи ФОП; до фізичної особи — позов.
+- Законна пеня (ст. 549 ЦК) — тільки для грошових зобовʼязань; за зрив строків робіт неустойка лише за договором або ст. 10 Закону про захист прав споживачів (3 % за день).
+- МТСБУ не платить за авто без полісу, якщо й пошкоджене авто не застраховане (п. 1 ч. 1 ст. 43 Закону про ОСЦПВ).
 
 ## Зроблено
 
@@ -33,15 +37,15 @@
 - [x] stiahnennia-borhu-kontragent (28.11.2026)
 - [x] neustojka-penja (28.11.2026)
 - [x] vidpovidalnist-za-porushennia-dogovoru-postavky (28.11.2026)
+- [x] vidpovidalnist-za-nesvoyechasne-vykonannya-robit (29.11.2026)
+- [x] vidpovidalnist-za-porushennia-dogovoru-poziky (29.11.2026)
+- [x] yak-povernuty-borh (29.11.2026)
+- [x] dostrokove-rozirvannya-orendy (29.11.2026)
+- [x] vidshkoduvannia-za-poshkodzhennya-avto (29.11.2026)
+- [x] dtp-algorytm (29.11.2026)
 
 ## Черга 1: статті із застарілими нормами (спершу вони)
 
-- [ ] vidpovidalnist-za-nesvoyechasne-vykonannya-robit
-- [ ] vidpovidalnist-za-porushennia-dogovoru-poziky
-- [ ] yak-povernuty-borh
-- [ ] dostrokove-rozirvannya-orendy
-- [ ] vidshkoduvannia-za-poshkodzhennya-avto
-- [ ] dtp-algorytm
 - [ ] dtp-z-pishohodom
 - [ ] spory-kasko-strahova
 - [ ] vidpovidalnist-za-dtp-u-netverezomu-stani
