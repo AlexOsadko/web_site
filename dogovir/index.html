@@ -2429,6 +2429,8 @@ function applyOferta(xml, D){
   }
   const EM="Електронна пошта: ";
   if(accs.length && xml.indexOf(EM)>=0){
+    /* два порожні рядки після рахунків — місце для підпису над лінією */
+    xml=insertParaAfter(xml,EM," "); xml=insertParaAfter(xml,EM," ");
     accLines.slice().reverse().forEach(l=>{ xml=insertParaAfter(xml,EM,l); });
     xml=insertParaAfter(xml,EM,accs.length>1?"Банківські рахунки:":"Банківський рахунок:");
   }
@@ -4243,7 +4245,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-11-29.6";
+const GEN_VERSION="2026-11-29.7";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
