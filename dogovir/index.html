@@ -2128,9 +2128,40 @@ function joinParts(sp, idxs){
   let out=sp.head;
   idxs.forEach((idx,k)=>{
     out+=sp.parts[idx];
-    if(k<idxs.length-1) out += (sp.breaks[idx] || PAGE_BREAK_P);
+    if(k<idxs.length-1) out += PAGE_START_P;
   });
-  return out+sp.tail;
+  return signRowsTogether(out+sp.tail);
+}
+/* Розрив сторінки всередині абзацу давав порожню сторінку, коли попередня частина закінчувалась
+   у самому низу аркуша: абзац із розривом переходив на новий аркуш і вже там «рвав» сторінку.
+   Натомість ставимо майже невидимий абзац «з нової сторінки» — він сам стоїть угорі наступної частини. */
+const PAGE_START_P='<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>';
+/* Рядки таблиці підписів не розриваються і не відриваються один від одного:
+   на новий аркуш не може перейти сам лише рядок з прізвищами. */
+function signRowsTogether(xml){
+  const KEY="РЕКВІЗИТИ ТА ПІДПИ"; let from=0;
+  for(;;){
+    const k=xml.indexOf(KEY,from); if(k<0) break;
+    const ts=xml.lastIndexOf("<w:tbl>",k), te=xml.lastIndexOf("</w:tbl>",k);
+    if(ts<=te){ from=k+KEY.length; continue; }
+    /* кінець саме цієї таблиці (вкладених у блоці підписів немає, але рахуємо чесно) */
+    let depth=0, i=ts, end=-1; const re=/<w:tbl>|<\/w:tbl>/g; re.lastIndex=ts; let m;
+    while((m=re.exec(xml))!==null){ depth+=(m[0]==="<w:tbl>")?1:-1; if(depth===0){ end=m.index+8; break; } }
+    if(end<0){ from=k+KEY.length; continue; }
+    let tbl=xml.slice(ts,end);
+    const rows=tbl.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[];
+    const lastRow=rows[rows.length-1]||"";
+    const cut=lastRow ? tbl.lastIndexOf(lastRow) : tbl.length;
+    let headPart=tbl.slice(0,cut), tailPart=tbl.slice(cut);
+    headPart=headPart.replace(/<w:p(?:\s[^>]*)?>(?!<w:pPr>)/g, m0=>m0+"<w:pPr><w:keepNext/></w:pPr>")
+                     .replace(/<w:pPr>(?!<w:keepNext\/>)/g,"<w:pPr><w:keepNext/>");
+    const noSplit=t=>t.replace(/(<w:tr(?:\s[^>]*)?>)(?!<w:trPr>)/g,"$1<w:trPr><w:cantSplit/></w:trPr>")
+                      .replace(/<w:trPr>((?:(?!<\/w:trPr>|<w:cantSplit\/>)[\s\S])*)<\/w:trPr>/g,"<w:trPr>$1<w:cantSplit/></w:trPr>");
+    tbl=noSplit(headPart)+noSplit(tailPart);
+    xml=xml.slice(0,ts)+tbl+xml.slice(end);
+    from=ts+tbl.length;
+  }
+  return xml;
 }
 /* очікувана кількість частин: ФОП — 4 (без Згоди/Специфікації), адвокат — 5 */
 function expectedPartCount(){ return isFopProvider() ? 5 : PART_DEFS.length; }
@@ -4245,7 +4276,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-11-29.7";
+const GEN_VERSION="2026-11-29.8";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
