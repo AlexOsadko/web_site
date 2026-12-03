@@ -835,8 +835,12 @@ input[readonly]{background:#f1f3f7;color:var(--ink-2)}
           <div class="mini-h">Угода про розірвання договору</div>
           <div class="grid">
             <div class="field">
-              <label for="f_tr_date">Дата розірвання<span class="req">*</span><span class="hint">дата угоди; з неї договір припиняється</span></label>
+              <label for="f_tr_date">Дата угоди <span class="auto-badge">авто</span><span class="hint">якщо порожньо — сьогоднішня</span></label>
               <input type="date" id="f_tr_date" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f_tr_from">Договір розірвано з<span class="hint">якщо порожньо — з дати угоди</span></label>
+              <input type="date" id="f_tr_from" autocomplete="off">
             </div>
             <div class="field">
               <label for="f_tr_cost">Вартість наданої допомоги, грн<span class="hint">фактично надано до розірвання</span></label>
@@ -1872,7 +1876,6 @@ function missingFields(){
     }
   }
   if(R.needsPay && !isProBono() && !$("#f_pay_text").value.trim()) miss.push("порядок оплати");
-  if(selectedParts().includes(P_TERM) && !$("#f_tr_date").value) miss.push("дата розірвання");
   if(selectedParts().includes(2) && $("#f_kep").checked && !$("#f_act_date").value) miss.push("дата акта");
   return miss;
 }
@@ -2251,7 +2254,10 @@ $("#f_agr_no").addEventListener("change",()=>{
    до заповнення, тож плейсхолдери сторін заповнюються разом з усім договором. */
 function trData(){
   const cost=parseNum(($("#f_tr_cost")||{}).value), paid=parseNum(($("#f_tr_paid")||{}).value);
-  return {date: ($("#f_tr_date")||{}).value||"", cost, paid,
+  /* дата угоди: за замовчуванням — сьогодні; дата розірвання: за замовчуванням — дата угоди */
+  const date=($("#f_tr_date")||{}).value||todayISO();
+  const from=($("#f_tr_from")||{}).value||date;
+  return {date, from, cost, paid,
           diff: (cost!=null && paid!=null) ? Math.round((cost-paid)*100)/100 : null};
 }
 function trHint(){
@@ -2263,7 +2269,7 @@ function trHint(){
     : T.diff<0 ? `${A} повертає надлишок авансу ${fmtMoney(-T.diff)} грн.`
     : "Розрахунки рівні — заборгованості немає.";
 }
-["f_tr_date","f_tr_cost","f_tr_paid"].forEach(id=>{ const e=$("#"+id); if(e) e.addEventListener("input",()=>{ markFilled(e); trHint(); }); });
+["f_tr_date","f_tr_from","f_tr_cost","f_tr_paid"].forEach(id=>{ const e=$("#"+id); if(e) e.addEventListener("input",()=>{ markFilled(e); trHint(); }); });
 function moneyWords(n){ return `${fmtMoney(n)} грн (${numToWords(n)} гривень)`; }
 function trClauses(fop){
   const T=trData();
@@ -2271,7 +2277,7 @@ function trClauses(fop){
   const C=fop?"Замовник":"Клієнт", Cg=fop?"Замовнику":"Клієнту", Ca=fop?"Замовником":"Клієнтом";
   const help=fop?"юридичних послуг":"правничої (правової) допомоги";
   const contract=fop?"Договір про надання юридичних послуг":"Договір про надання правничої (правової) допомоги";
-  const when=T.date ? "з "+fmtDate(T.date,true) : "з дати підписання цієї Угоди";
+  const when=T.from ? "з "+fmtDate(T.from,true) : "з дати підписання цієї Угоди";
   const out=[`Сторони за взаємною згодою вирішили розірвати ${contract} № «Номер_договору» від «Дата_укладання_договору» (надалі – Договір) ${when}. З цієї дати права та обов’язки Сторін за Договором і додатковими угодами до нього припиняються, крім зобов’язань, визначених цією Угодою.`];
   let settled=true;
   if(T.cost!=null){
@@ -4301,7 +4307,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-03.1";
+const GEN_VERSION="2026-12-03.2";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
