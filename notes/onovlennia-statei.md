@@ -5,6 +5,7 @@
 
 ## Правила роботи
 
+- Сайт Ради з грудня 2026 віддає перевірку браузера: звичайний curl отримує 405, текст відкривається через Playwright (сторінка `/laws/show/<id>/print`, зачекати ~9 с).
 - Кожну норму звіряти з чинною редакцією на zakon.rada.gov.ua (адреса `/laws/show/<id>/print/page2` віддає повний текст; КУпАП — id `8073-10`).
 - Практику Верховного Суду звіряти з Базою правових позицій (lpd-api-prod.court.gov.ua); непідтверджених постанов не цитувати.
 - Перший абзац відповідає на запит; далі конкретика: строки, суми, порядок дій; наприкінці «Коротко» і 6–7 питань-відповідей.
@@ -51,18 +52,18 @@
 - [x] vidshkoduvannya-moralnoi-shkody-pry-dtp (01.12.2026)
 - [x] dtp-bez-strakhovky (01.12.2026)
 - [x] emansypatsiya (01.12.2026)
+- [x] inklyuzyvna-osvita-prava (03.12.2026)
+- [x] reyestraciya-narodzhennia-dytyny (03.12.2026)
+- [x] amnistiya (03.12.2026)
+- [x] dogovir-renty (03.12.2026)
+- [x] vidmova-vid-dogovoru-poslug (03.12.2026)
+- [x] povernennia-avto-avtosalonu (03.12.2026)
 
 ## Черга 1: статті із застарілими нормами (спершу вони)
 
 
 ## Черга 2: не в індексі, але мали покази (за пріоритетом)
 
-- [ ] inklyuzyvna-osvita-prava (social, показів 9)
-- [ ] reyestraciya-narodzhennia-dytyny (family, показів 8)
-- [ ] amnistiya (criminal, показів 7)
-- [ ] dogovir-renty (civil, показів 7)
-- [ ] vidmova-vid-dogovoru-poslug (civil, показів 7)
-- [ ] povernennia-avto-avtosalonu (auto, показів 6)
 - [ ] pensiya-po-invalidnosti (social, показів 5)
 - [ ] vidpovidalnist-za-porushennia-dogovoru-darunku (civil, показів 4)
 - [ ] yama-na-dorozi-vidshkoduvannia (auto, показів 4)
