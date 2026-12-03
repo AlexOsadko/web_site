@@ -2464,6 +2464,8 @@ function patchBaseTerms(xml){
   rep("Адвокатом виконано, зокрема, ","Адвокатом виконано ");
   rep(" (не є"+NBSP+"вичерпним переліком):",":");
   xml=dropParagraph(xml,"Інші супутні дії, необхідні для належного виконання доручення");
+  setP("Клієнт підтверджує, що обсяг правничої (правової) допомоги відповідає",
+    "Клієнт підтверджує, що обсяг правничої (правової) допомоги відповідає умовам Договору та Додаткової угоди, є йому зрозумілим і прийнятним.");
   return xml;
 }
 const OFERTA_MARK="Прийнято шляхом оплати";
@@ -4307,7 +4309,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-03.2";
+const GEN_VERSION="2026-12-03.3";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
