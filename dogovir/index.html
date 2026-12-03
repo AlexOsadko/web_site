@@ -2453,6 +2453,11 @@ function patchBaseTerms(xml){
   { const k=xml.indexOf("технічне забезпечення участі");
     if(k>=0){ const e=paraBounds(xml,k)[1]; const j=xml.lastIndexOf("</w:t>",e);
       xml=xml.slice(0,j)+T(" Такі витрати Клієнт оплачує наперед у строк, зазначений у повідомленні Адвоката. Адвокат не зобов’язаний здійснювати їх за власний рахунок і не відповідає за наслідки їх несвоєчасної оплати Клієнтом.")+xml.slice(j); } }
+  /* Акт: лише конкретно перелічені дії — без «зокрема», «не є вичерпним переліком» та «інших супутніх дій»,
+     щоб він доводив обсяг роботи, а не давав підстав його заперечити. */
+  rep("Адвокатом виконано, зокрема, ","Адвокатом виконано ");
+  rep(" (не є"+NBSP+"вичерпним переліком):",":");
+  xml=dropParagraph(xml,"Інші супутні дії, необхідні для належного виконання доручення");
   return xml;
 }
 const OFERTA_MARK="Прийнято шляхом оплати";
@@ -4296,7 +4301,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-01.1";
+const GEN_VERSION="2026-12-03.1";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
