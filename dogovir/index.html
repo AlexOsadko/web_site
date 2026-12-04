@@ -839,7 +839,7 @@ input[readonly]{background:#f1f3f7;color:var(--ink-2)}
               <input type="date" id="f_tr_date" autocomplete="off">
             </div>
             <div class="field">
-              <label for="f_tr_from">Договір розірвано з<span class="hint">якщо порожньо — з дати угоди</span></label>
+              <label for="f_tr_from">Договір розірвано з <span class="auto-badge">авто</span><span class="hint">якщо не обрано — сьогоднішня дата</span></label>
               <input type="date" id="f_tr_from" autocomplete="off">
             </div>
             <div class="field">
@@ -2221,6 +2221,8 @@ function updatePartsUI(){
     : (sel.length===1 ? `Завантажити «${PART_DEFS[sel[0]].label}» (.docx)` : `Завантажити вибране (${sel.length}) (.docx)`);
   const bp=$("#btn_parts"); if(bp) bp.disabled = sel.length<1;
   const tb=$("#tr_box"); if(tb) tb.hidden = !sel.includes(P_TERM);
+  /* угоду про розірвання обрано — порожні дати заповнюємо днем, коли її складають */
+  if(sel.includes(P_TERM)) ["f_tr_date","f_tr_from"].forEach(id=>{ const e=$("#"+id); if(e && !e.value){ e.value=todayISO(); markFilled(e); } });
   trHint();
 }
 $$("#parts_opts input[type=checkbox]").forEach(c=>c.addEventListener("change",()=>{ updatePartsUI(); updateRecap(); }));
@@ -2254,9 +2256,9 @@ $("#f_agr_no").addEventListener("change",()=>{
    до заповнення, тож плейсхолдери сторін заповнюються разом з усім договором. */
 function trData(){
   const cost=parseNum(($("#f_tr_cost")||{}).value), paid=parseNum(($("#f_tr_paid")||{}).value);
-  /* дата угоди: за замовчуванням — сьогодні; дата розірвання: за замовчуванням — дата угоди */
+  /* обидві дати за замовчуванням — день, коли складають угоду про розірвання */
   const date=($("#f_tr_date")||{}).value||todayISO();
-  const from=($("#f_tr_from")||{}).value||date;
+  const from=($("#f_tr_from")||{}).value||todayISO();
   return {date, from, cost, paid,
           diff: (cost!=null && paid!=null) ? Math.round((cost-paid)*100)/100 : null};
 }
@@ -4309,7 +4311,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-03.3";
+const GEN_VERSION="2026-12-03.4";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
