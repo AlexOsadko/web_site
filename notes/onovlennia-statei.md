@@ -6,6 +6,7 @@
 ## Правила роботи
 
 - Сайт Ради з грудня 2026 віддає перевірку браузера: звичайний curl отримує 405, текст відкривається через Playwright (сторінка `/laws/show/<id>/print`, зачекати ~9 с).
+- Оформлення за скілом seo-geo (з 05.12.2026): лише коротке тире «–», опис до 155 знаків, заголовок вкладки до 60.
 - Кожну норму звіряти з чинною редакцією на zakon.rada.gov.ua (адреса `/laws/show/<id>/print/page2` віддає повний текст; КУпАП — id `8073-10`).
 - Практику Верховного Суду звіряти з Базою правових позицій (lpd-api-prod.court.gov.ua); непідтверджених постанов не цитувати.
 - Перший абзац відповідає на запит; далі конкретика: строки, суми, порядок дій; наприкінці «Коротко» і 6–7 питань-відповідей.
@@ -58,18 +59,18 @@
 - [x] dogovir-renty (03.12.2026)
 - [x] vidmova-vid-dogovoru-poslug (03.12.2026)
 - [x] povernennia-avto-avtosalonu (03.12.2026)
+- [x] pensiya-po-invalidnosti (05.12.2026)
+- [x] vidpovidalnist-za-porushennia-dogovoru-darunku (05.12.2026)
+- [x] yama-na-dorozi-vidshkoduvannia (05.12.2026)
+- [x] usynovlennia-vidchymom (05.12.2026)
+- [x] zastava-mayna (05.12.2026)
+- [x] evakuatsiya-avto (05.12.2026)
 
 ## Черга 1: статті із застарілими нормами (спершу вони)
 
 
 ## Черга 2: не в індексі, але мали покази (за пріоритетом)
 
-- [ ] pensiya-po-invalidnosti (social, показів 5)
-- [ ] vidpovidalnist-za-porushennia-dogovoru-darunku (civil, показів 4)
-- [ ] yama-na-dorozi-vidshkoduvannia (auto, показів 4)
-- [ ] usynovlennia-vidchymom (family, показів 3)
-- [ ] zastava-mayna (civil, показів 3)
-- [ ] evakuatsiya-avto (auto, показів 2)
 - [ ] reyestraciya-shlyubu-onlain (family, показів 2)
 - [ ] vidstrochka-studenty (military, показів 2)
 - [ ] avtofiksatsiya-shtrafy (auto, показів 1)
