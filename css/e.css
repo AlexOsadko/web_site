@@ -783,3 +783,11 @@ body.hm .lead-form label, body.hm .hm-form small, body.hm .form-note, body.hm .b
 body.hm .cookie-banner p, body.hm .cookie-banner a, body.hm .e-sit em, body.hm span > em { font-size: 14.5px; line-height: 1.45; }
 /* 6. Кнопка чату не перекриває рядок переваг у першому екрані */
 @media (min-width: 861px) { body.home .e-facts { padding-right: 200px; } }
+
+/* ---------- Сторінки послуг: блок «Строки і вартість» ---------- */
+.lp-facts { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.lp-facts li { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 14px 0; border-top: 1px solid var(--e-line); line-height: 1.5; }
+.lp-facts li:last-child { border-bottom: 1px solid var(--e-line); }
+.lp-facts b { font-family: var(--e-head-font); font-weight: 500; font-size: 18px; text-transform: uppercase; letter-spacing: .02em; color: var(--e-ink); }
+.lp-facts span { color: var(--e-text); }
+@media (max-width: 640px) { .lp-facts li { grid-template-columns: 1fr; gap: 4px; } }
