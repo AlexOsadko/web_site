@@ -29,7 +29,7 @@
   update();
 })();
 
-/* Перемикач теми (день/ніч). Ініціалізація теми — інлайн у <head>. */
+/* Перемикач теми (день/ніч). Ініціалізація теми – інлайн у <head>. */
 (function () {
   var btn = document.getElementById('themeToggle');
   var r = document.documentElement;
@@ -40,7 +40,7 @@
     label();
   }
   if (btn) btn.addEventListener('click', toggle);
-  // Телефон: у шапці кнопки теми немає — перемикач у мобільному меню
+  // Телефон: у шапці кнопки теми немає – перемикач у мобільному меню
   var nav = document.getElementById('nav'), mb = null;
   function label() {
     if (!mb) return;

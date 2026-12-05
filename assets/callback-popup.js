@@ -1,17 +1,17 @@
 // Спливаюче вікно «Замовити дзвінок».
-// Показується через 90 с перебування на сайті; після закриття — повторно кожні 240 с.
+// Показується через 90 с перебування на сайті; після закриття – повторно кожні 240 с.
 // Таймер зберігається в sessionStorage, тож переживає переходи між сторінками.
 // Після успішного надсилання більше не показується (у межах сесії).
 (function () {
-  var FIRST = 90000;   // перша поява — 90 секунд
-  var REPEAT = 240000; // повтор після закриття — 240 секунд (4 хв)
+  var FIRST = 90000;   // перша поява – 90 секунд
+  var REPEAT = 240000; // повтор після закриття – 240 секунд (4 хв)
   var VER = "19";      // зміна версії скидає збережений стан таймера (нові тайминги діють одразу)
 
   // Ендпоінти (як і в формах на головній). Порожньо = лист на пошту.
   var NOTIFY_ENDPOINT = "https://osadko-relay.espir3.workers.dev";  // Cloudflare Worker (relay → Telegram)
   var TS_SITEKEY = "0x4AAAAAAD1Dx9AvRT4v-VoQ";  // Turnstile Site Key (публічний)
 
-  // Turnstile вантажимо ліниво — лише коли відкривається вікно (не на старті),
+  // Turnstile вантажимо ліниво – лише коли відкривається вікно (не на старті),
   // щоб не забирати смугу в LCP-зображення при завантаженні сторінки.
   function loadTS() {
     if (window.turnstile || document.querySelector('script[src*="turnstile/v0/api.js"]')) return;
@@ -41,7 +41,7 @@
     '<div class="cb-card">' +
       '<button type="button" class="cb-close" aria-label="Закрити">&times;</button>' +
       "<h3>Замовити дзвінок</h3>" +
-      "<p>Залиште номер — адвокат передзвонить і безкоштовно зорієнтує щодо вашої ситуації.</p>" +
+      "<p>Залиште номер – адвокат передзвонить і безкоштовно зорієнтує щодо вашої ситуації.</p>" +
       '<form class="cb-form" novalidate>' +
         '<input type="text" name="name" placeholder="Ваше імʼя" autocomplete="name" aria-label="Ваше імʼя">' +
         '<input type="tel" name="phone" placeholder="Номер телефону" required autocomplete="tel" aria-label="Номер телефону">' +

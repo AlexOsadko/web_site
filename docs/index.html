@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Конструктор документів — Адвокат Осадько</title>
+<title>Конструктор документів – Адвокат Осадько</title>
 <link rel="icon" type="image/png" href="/assets/logo-mark.png">
 <script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
@@ -101,7 +101,7 @@ table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .inv-total b{font-size:15px}
 .inv-words{font-size:12px;margin-top:8px;font-style:italic}
 .inv-foot{font-size:11px;color:#555;margin-top:14px;border-top:1px solid #ddd;padding-top:8px}
-/* invoice — LEGIUS-style */
+/* invoice – LEGIUS-style */
 .inv2{font-size:12.5px}
 .inv2 .top{font-size:12px;color:#333;margin-bottom:10px}
 .inv2 h2{text-align:left;text-transform:none;font-size:16px;margin:6px 0 10px}
@@ -149,7 +149,7 @@ table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
   .documents{display:block}
   .document{box-shadow:none;border-radius:0;padding:0;margin:0;font-size:12px;overflow:visible;page-break-after:always}
   .document:last-child{page-break-after:auto}
-  /* нерозривні блоки — не розривати між сторінками */
+  /* нерозривні блоки – не розривати між сторінками */
   .document h3{break-after:avoid;page-break-after:avoid}
   .document .reqs .party{break-inside:avoid;page-break-inside:avoid}
   .inv2 table,.inv2 tr,.inv2 .total{break-inside:avoid;page-break-inside:avoid}
@@ -184,7 +184,7 @@ table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
         <div class="f"><label for="annexno">№ угоди / додатка</label><input id="annexno" type="number" min="1" value="1"></div>
         <div class="f"><label for="invno">№ рахунку</label><input id="invno" type="text" value="0001"></div>
       </div>
-      <p class="auto" id="contract-preview">Номер договору: <b>—</b></p>
+      <p class="auto" id="contract-preview">Номер договору: <b>–</b></p>
 
       <div class="sec-t">Клієнт</div>
       <div class="f"><label for="cname">ПІБ (повністю)</label><input id="cname" type="text" placeholder="Прізвище Ім'я По батькові"></div>
@@ -213,7 +213,7 @@ table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 
       <button class="btn" id="make" type="button" style="margin-top:16px">Сформувати документи</button>
       <div class="err hidden" id="err"></div>
-      <p class="hintline" style="margin-top:12px">Формуються договір, додаткова угода та рахунок-фактура. Дані нікуди не надсилаються — усе формується у вашому браузері.</p>
+      <p class="hintline" style="margin-top:12px">Формуються договір, додаткова угода та рахунок-фактура. Дані нікуди не надсилаються – усе формується у вашому браузері.</p>
     </div>
   </div>
 
@@ -230,7 +230,7 @@ table.inv td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 
     <div class="pay-card noprint" id="pay-card">
       <h3>Посилання на оплату рахунку</h3>
-      <p>Готове повідомлення з посиланням — надішліть клієнту після підписання.</p>
+      <p>Готове повідомлення з посиланням – надішліть клієнту після підписання.</p>
       <textarea id="pay-msg" spellcheck="false"></textarea>
       <button class="btn" id="copy-pay" type="button">Копіювати повідомлення про оплату</button>
     </div>
@@ -427,7 +427,7 @@ function renderContract(d){
     <p class="clause">3.2.7. розірвати цей Договір, відповідно до вимог чинного законодавства України.</p>
 
     <h3>4. Порядок здійснення розрахунків</h3>
-    <p class="clause">4.1. Формою винагороди Адвоката за надання правничої допомоги Клієнту — є гонорар.</p>
+    <p class="clause">4.1. Формою винагороди Адвоката за надання правничої допомоги Клієнту – є гонорар.</p>
     <p class="clause">4.2. Порядок обчислення гонорару (фіксований розмір, погодинна оплата), підстави для зміни розміру гонорару, порядок його сплати, умови повернення тощо визначаються в Додаткових угодах до даного Договору.</p>
     <p class="clause">4.3. При встановленні розміру винагороди за правничу допомогу, враховуються: складність справи (справ), час та обсяг дій, які необхідні Адвокату для надання правничої допомоги Клієнту, ціна предмету позову та значення справи для Клієнта, стан документів та доказів, наданих Клієнтом, та інші істотні обставини, які необхідні для надання правничої допомоги Клієнту.</p>
     <p class="clause">4.4. У разі виникнення особливих по складності доручень Клієнта або у випадку збільшення часу і обсягу допомоги Адвоката розмір гонорару може бути збільшено за взаємною домовленістю Сторін.</p>
@@ -489,7 +489,7 @@ function fmtSum(a){var n=parseFloat(a);if(n%1===0)return String(Math.round(n)).r
 function fmtUAH(a){var p=parseFloat(a).toFixed(2).split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return p[0]+","+p[1];}
 function renderInvoice(d){
   var L=d.L, sum=d.invsum||d.fee||"0", dv=document.getElementById("docdate").value, dShort=dateShort(dv);
-  var client="<b>"+esc(d.cname||"—")+"</b><br>"+
+  var client="<b>"+esc(d.cname||"–")+"</b><br>"+
     (d.caddr?"Зареєстрован"+d.gsuf+" за адресою: "+esc(d.caddr)+"<br>":"")+
     (d.ctax?"РНОКПП: "+esc(d.ctax)+"<br>":"")+
     (d.cphone?"Засоби зв'язку: "+esc(d.cphone)+"<br>":"")+
@@ -531,8 +531,8 @@ document.getElementById("make").addEventListener("click",function(){
   document.getElementById("err").classList.add("hidden");
   var d=collect();
   if(!d.cname){showErr("Вкажіть ПІБ клієнта.");return;}
-  if(d.fee && !/^\d+(\.\d{1,2})?$/.test(d.fee)){showErr("Гонорар — некоректне число.");return;}
-  if(d.invsum && !/^\d+(\.\d{1,2})?$/.test(d.invsum)){showErr("Сума рахунку — некоректне число.");return;}
+  if(d.fee && !/^\d+(\.\d{1,2})?$/.test(d.fee)){showErr("Гонорар – некоректне число.");return;}
+  if(d.invsum && !/^\d+(\.\d{1,2})?$/.test(d.invsum)){showErr("Сума рахунку – некоректне число.");return;}
 
   document.getElementById("doc-contract").innerHTML=renderContract(d);
   document.getElementById("doc-annex").innerHTML=renderAnnex(d);
@@ -548,7 +548,7 @@ document.getElementById("make").addEventListener("click",function(){
   if(sum && /^\d+(\.\d{1,2})?$/.test(sum) && parseFloat(sum)>0){
     payCard.classList.remove("hidden");
     makePayLink(sum, document.getElementById("lawyer").value).then(function(url){
-      var msg="Добрий день! Надсилаємо рахунок № "+d.invNo+" на оплату юридичних послуг — "+fmt(sum)+" грн.\n"+
+      var msg="Добрий день! Надсилаємо рахунок № "+d.invNo+" на оплату юридичних послуг – "+fmt(sum)+" грн.\n"+
               "Оплатити зручно за посиланням (картка або банківський застосунок):\n"+url+"\n\n"+SIGNATURE;
       document.getElementById("pay-msg").value=msg;
     });

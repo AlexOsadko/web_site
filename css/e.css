@@ -1,8 +1,8 @@
 /* ===== Дизайн «E» (з листопада 2026) =====
-   Синій чорнильний + білий; заголовки — вузький гротеск великими літерами (Oswald),
-   текст — PT Sans, текст статей — PT Serif. Прямі кути, товсті сині лінії-роздільники.
-   Підключається на всіх сторінках ОСТАННІМ — після css/style.css і css/site.css —
-   і перевизначає їхні змінні й компоненти. Нові блоки головної — з префіксом e-. */
+   Синій чорнильний + білий; заголовки – вузький гротеск великими літерами (Oswald),
+   текст – PT Sans, текст статей – PT Serif. Прямі кути, товсті сині лінії-роздільники.
+   Підключається на всіх сторінках ОСТАННІМ – після css/style.css і css/site.css –
+   і перевизначає їхні змінні й компоненти. Нові блоки головної – з префіксом e-. */
 
 :root {
   --e-ink: #1b2a6b;          /* фірмовий синій: заголовки, кнопки, лінії */
@@ -33,7 +33,7 @@
   --e-muted: #a2abc6;
   --e-line: rgba(255, 255, 255, .12);
   --e-on-ink: #a2abc6;
-  --e-rule: #2f3d86;         /* у темній темі лінії — приглушений синій, не яскравий */
+  --e-rule: #2f3d86;         /* у темній темі лінії – приглушений синій, не яскравий */
   --bg: var(--e-bg); --card: #161e40; --ink: var(--e-ink); --blue: var(--e-ink); --blue2: #c8d2ff;
   --tint: rgba(174, 189, 255, .18); --text: var(--e-text); --field: #1b2450; --header-bg: rgba(15, 21, 48, .96);
   --hover: var(--e-grey);
@@ -55,7 +55,7 @@ body.hm {
 }
 body.hm, body.hm p, body.hm li, body.hm input, body.hm textarea, body.hm button, body.hm select { font-family: var(--e-body-font); }
 
-/* Заголовки — Oswald великими літерами, рівні рядки */
+/* Заголовки – Oswald великими літерами, рівні рядки */
 body.hm h1, body.hm h2, body.hm .e-disp, body.hm .hm-h2, body.hm .section-title {
   font-family: var(--e-head-font); text-transform: uppercase; font-weight: 600;
   letter-spacing: -.005em; line-height: 1; color: var(--e-ink); text-wrap: balance; hyphens: none;
@@ -103,7 +103,7 @@ body.hm .hm-menu { border-radius: 0; box-shadow: 0 18px 40px rgba(27, 42, 107, .
 body.hm .hm-opt, body.hm .hm-opt i { border-radius: 0; }
 .scroll-progress { background: var(--e-ink) !important; }
 
-/* Головна на широкому екрані: поки видно перший екран, шапка — лише над правою колонкою */
+/* Головна на широкому екрані: поки видно перший екран, шапка – лише над правою колонкою */
 @media (min-width: 861px) {
   body.home .hm-head:not(.solid) { left: 44%; border-bottom-color: transparent; background: var(--e-bg); }   /* фон, а не прозорість: текст першого екрана не пропливає під іменем при прокрутці */
   body.home .hm-head:not(.solid) .hm-c { padding: 0 48px 0 64px; max-width: none; }
@@ -338,7 +338,7 @@ body.hm .hm-brand { flex: 0 0 auto; }
   body.hm .hm-tel-m { display: inline-flex !important; width: 40px; height: 40px; align-items: center; justify-content: center; }
 }
 
-/* Внутрішні сторінки: site.css перевизначає змінні style.css на body.hm:not(.home) —
+/* Внутрішні сторінки: site.css перевизначає змінні style.css на body.hm:not(.home) –
    повертаємо палітру E з тією самою специфічністю (файл підключено пізніше). */
 body.hm:not(.home) {
   --bg: var(--e-bg); --card: var(--e-bg); --ink: var(--e-ink); --muted: var(--e-muted); --text: var(--e-text);
@@ -353,7 +353,7 @@ body.hm:not(.home) {
   --card: #161e40; --blue2: #c8d2ff; --tint: rgba(174, 189, 255, .18); --field: #1b2450;
   --hover-soft: rgba(255, 255, 255, .08); --header-bg: rgba(15, 21, 48, .96);
 }
-/* Кнопки звʼязку на сторінках послуг і в контактах — одна заповнена, решта контурні */
+/* Кнопки звʼязку на сторінках послуг і в контактах – одна заповнена, решта контурні */
 body.hm .lp-btn, body.hm .cbtn { background: transparent !important; color: var(--e-ink) !important; border: 1.5px solid var(--e-rule) !important; box-shadow: none !important; }
 body.hm .lp-btn:hover, body.hm .cbtn:hover { background: var(--e-ink) !important; color: var(--e-bg) !important; }
 body.hm .lp-btn-call, body.hm .cbtn-call { background: #1b2a6b !important; color: #fff !important; border-color: #1b2a6b !important; }
@@ -365,7 +365,7 @@ body.hm .lp-steps li::before, body.hm .lp-step-n { border-radius: 0 !important; 
 body.hm .lp-benefit { border: 0 !important; }
 body.hm .lp-final, body.hm .lp-more { border-radius: 0 !important; }
 
-/* Синій блок заявки (статті й послуги): кнопки звʼязку — білі контурні на синьому */
+/* Синій блок заявки (статті й послуги): кнопки звʼязку – білі контурні на синьому */
 body.hm .lead-cta-inner { padding: 36px; }
 body.hm .lead-cta-inner .lead-cta-sub, body.hm .lead-cta-inner .lead-cta-or, body.hm .lead-cta-inner label { color: var(--e-on-ink); font-family: var(--e-body-font); }
 body.hm .lead-cta .cbtn { background: transparent !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .4) !important; font-family: var(--e-head-font); text-transform: uppercase; letter-spacing: .04em; font-weight: 500; }
@@ -379,7 +379,7 @@ body.hm .lp-final { background: var(--e-grey); border: 0; border-top: 6px solid 
 body.hm .author-photo { border: 0; box-shadow: none; filter: grayscale(.35); }
 body.hm .article-note { border-radius: 0 !important; border-left-width: 4px; }
 
-/* Контакти: перша картка — синя, друга (адреса, карта) — світла */
+/* Контакти: перша картка – синя, друга (адреса, карта) – світла */
 body.hm .contacts-card { background: #1b2a6b; color: #fff; }
 body.hm .contacts-card h2, body.hm .contacts-card h3 { color: #fff; }
 body.hm .contacts-card p { color: var(--e-on-ink); }
@@ -390,37 +390,37 @@ body.hm .contacts-card .how-steps li::before { border-radius: 0 !important; }
 body.hm .contacts-card .btn-primary { background: #fff; color: #1b2a6b; }
 :root[data-theme="dark"] body.hm .contacts-card:not(.contacts-info) { background: #161e40; }
 body.hm .contact-map iframe, body.hm .contact-map { border-radius: 0 !important; }
-/* Бейджі довіри на сторінці послуги — в один рядок, компактно */
+/* Бейджі довіри на сторінці послуги – в один рядок, компактно */
 body.hm .lp-trust { gap: 8px 18px; }
 body.hm .lp-trust li, body.hm .lp-trust span { background: none !important; padding: 0 !important; font-size: 15px; }
 /* Телефон: у шапці головної без кнопки теми (вона є в меню) */
 @media (max-width: 860px) {
   body.hm .hm-head .theme-toggle { display: none; }
 }
-/* Кнопки звʼязку всередині синьої картки контактів — білі контурні */
+/* Кнопки звʼязку всередині синьої картки контактів – білі контурні */
 body.hm .contacts-card:not(.contacts-info) .lp-btn { color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; }
 body.hm .contacts-card:not(.contacts-info) .lp-btn:hover { background: #fff !important; color: #1b2a6b !important; }
 body.hm .contacts-card:not(.contacts-info) .lp-btn-call { background: #fff !important; color: #1b2a6b !important; border-color: #fff !important; }
 body.hm .pr-more { font: 500 15px/1.3 var(--e-head-font); letter-spacing: .04em; }
 :root[data-theme="dark"] body.hm .pr-more { color: #a9b6ff; }
 :root[data-theme="dark"] body.hm .pr-more:hover { color: #fff; }
-/* Сторінка «Послуги» — список у стилі «Що сталося?» */
+/* Сторінка «Послуги» – список у стилі «Що сталося?» */
 body.hm .e-sit-h { font-size: clamp(30px, 3.4vw, 44px); margin: 56px 0 18px; }
 body.hm .lp .e-sit small { font-family: var(--e-body-font); }
 body.hm .lp-sub a { color: var(--e-ink); font-weight: 700; }
 
-/* Шапка: спокійніша — тонша лінія, кнопка теми без рамки, у темній темі тло як у сторінки */
+/* Шапка: спокійніша – тонша лінія, кнопка теми без рамки, у темній темі тло як у сторінки */
 body.hm .hm-head, body.hm .hm-head.solid, body.hm .hm-head.scrolled { border-bottom-width: 3px; }
 body.hm .hm-head .theme-toggle, body.hm .hm-head.solid .theme-toggle { border: 0; width: 40px; height: 40px; }
 body.hm .hm-head .theme-toggle:hover { background: var(--e-grey); }
 :root[data-theme="dark"] body.hm .hm-head, :root[data-theme="dark"] body.hm .hm-head.solid { background: var(--e-bg); }
 :root[data-theme="dark"] body.hm .hm-brand, :root[data-theme="dark"] body.hm .hm-head.solid .hm-brand { color: #fff; }
 body.hm .hm-brand small { font-size: 12px; letter-spacing: .02em; }
-/* Перший екран внутрішніх сторінок — рівне тло без градієнта */
+/* Перший екран внутрішніх сторінок – рівне тло без градієнта */
 body.hm .lp-hero, :root[data-theme="dark"] body.hm .lp-hero { background: var(--e-bg); }
 
-/* Спливаючі вікна (замовити дзвінок, чат): у темній темі — світліші за сторінку, з рамкою;
-   тло сторінки під ними — затемнене сильніше, щоб вікно виділялося */
+/* Спливаючі вікна (замовити дзвінок, чат): у темній темі – світліші за сторінку, з рамкою;
+   тло сторінки під ними – затемнене сильніше, щоб вікно виділялося */
 body.hm .cb-card { border-radius: 0; border-top: 6px solid #1b2a6b; }
 :root[data-theme="dark"] body.hm .cb-card { background: #222c63; border: 1px solid #3c4a96; border-top: 6px solid #8e9dff; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
 :root[data-theme="dark"] body.hm .cb-backdrop { background: rgba(3, 6, 18, .75); }
@@ -437,7 +437,7 @@ body.hm .hc-msg, body.hm .hc-cform input, body.hm .hc-cform button, body.hm .hc-
 body.hm .hc-form textarea, body.hm .hc-send, body.hm .hc-form button { border-radius: 0 !important; }
 :root[data-theme="dark"] body.hm .hc-form { border-top-color: #3c4a96; }
 
-/* Виразніші шрифти: меню — Oswald великими літерами, контрастніший другорядний текст */
+/* Виразніші шрифти: меню – Oswald великими літерами, контрастніший другорядний текст */
 :root { --e-muted: #4d5465; }
 :root[data-theme="dark"] { --e-muted: #b9c1db; }
 body.hm .hm-head .site-nav a, body.hm .hm-head.solid .site-nav a {
@@ -518,12 +518,12 @@ body.hm .hm-brand { min-height: 44px; }
 body.hm input::placeholder, body.hm textarea::placeholder { color: #6b7286; opacity: 1; }
 :root[data-theme="dark"] body.hm input::placeholder, :root[data-theme="dark"] body.hm textarea::placeholder { color: #aab3d6; }
 .lead-cta input::placeholder, .lead-cta textarea::placeholder { color: #c3c9e4 !important; }
-/* «безкоштовно» та мітки категорій — у палітрі сайту */
+/* «безкоштовно» та мітки категорій – у палітрі сайту */
 body.hm .pr-val.pr-free { color: var(--e-ink); }
 body.hm { --c-civil: var(--e-ink); --c-family: var(--e-ink); --c-labor: var(--e-ink); --c-criminal: var(--e-ink); --c-auto: var(--e-ink); --c-realty: var(--e-ink); --c-business: var(--e-ink); --c-process: var(--e-ink); --c-military: var(--e-ink); --c-admin: var(--e-ink); --c-social: var(--e-ink); }
 /* статті: текст одразу видимий, без поступового проявлення */
 .js .article-page .body-reveal, .js .article-page .body-reveal.in { opacity: 1 !important; transform: none !important; animation: none !important; }
-/* часті запитання — звичайними літерами, легше читати */
+/* часті запитання – звичайними літерами, легше читати */
 body.hm .faq summary { text-transform: none; font: 700 19px/1.35 var(--e-body-font); letter-spacing: 0; }
 /* зручні для пальця цілі на телефоні (≥44 px) */
 body.hm .hm-ft a { display: inline-block; padding: 10px 0; }
@@ -575,7 +575,7 @@ body.hm input.f-bad, body.hm textarea.f-bad { border-color: #b3261e !important; 
 .form-fail { margin-top: 12px; padding: 12px 14px; border: 1.5px solid #b3261e; background: #fdf1f0; color: #3b1210; font-size: 15px; line-height: 1.45; }
 .form-fail a { color: inherit; font-weight: 700; }
 :root[data-theme="dark"] .form-fail, .lead-cta .form-fail { background: #3a1d24; border-color: #ffb4ab; color: #ffe4e0; }
-/* Кнопка заявки в синьому блоці під статтями/послугами — читабельна й у темній темі */
+/* Кнопка заявки в синьому блоці під статтями/послугами – читабельна й у темній темі */
 :root[data-theme="dark"] body.hm .lead-cta button[type="submit"] { background: #e8ecff !important; color: #1b2a6b !important; }
 
 /* Зміст статті */
@@ -615,7 +615,7 @@ body.hm .lead-cta input:not(.hp-field), body.hm .lead-cta textarea { min-height:
 }
 /* UX 7. Головна без проявлення секцій під час прокручування */
 body.home .reveal, body.home .reveal.in { opacity: 1 !important; animation: none !important; transform: none !important; }
-/* UX 3. Памʼятки відкриті; форма — необовʼязкове «передзвоніть» */
+/* UX 3. Памʼятки відкриті; форма – необовʼязкове «передзвоніть» */
 body.home .magnet-form .mf-sub { margin: -4px 0 6px; font: 400 15px/1.45 var(--e-body-font); color: var(--e-muted); }
 
 /* ═══ Рух: лише як відповідь на дію людини. Вимикається при «зменшенні руху». ═══ */
@@ -638,7 +638,7 @@ body.home .magnet-form .mf-sub { margin: -4px 0 6px; font: 400 15px/1.45 var(--e
     transform: scale(.97);
   }
 
-  /* 3. Меню на телефоні плавно виїжджає; чат виростає з кнопки (уже є — тут лише плавніша крива) */
+  /* 3. Меню на телефоні плавно виїжджає; чат виростає з кнопки (уже є – тут лише плавніша крива) */
   @media (max-width: 860px) {
     .site-nav.open { animation: nav-in .24s cubic-bezier(0, 0, .2, 1) both; }
     .site-nav.open > * { animation: nav-item .3s cubic-bezier(0, 0, .2, 1) both; }
@@ -652,7 +652,7 @@ body.home .magnet-form .mf-sub { margin: -4px 0 6px; font: 400 15px/1.45 var(--e
   @keyframes nav-item { from { opacity: 0; transform: translateY(-4px); } }
   body.hm .hc-panel { transition: opacity .18s ease-out, transform .26s cubic-bezier(.2, .9, .3, 1), visibility .26s; }
 
-  /* 4. Питання-відповіді розгортаються плавно (Chrome/Edge; інші — як раніше) */
+  /* 4. Питання-відповіді розгортаються плавно (Chrome/Edge; інші – як раніше) */
   .faq details { interpolate-size: allow-keywords; }
   .faq details::details-content { height: 0; overflow: clip; transition: height .28s cubic-bezier(.2, 0, 0, 1), content-visibility .28s allow-discrete; }
   .faq details[open]::details-content { height: auto; }

@@ -1,6 +1,6 @@
 // Google Analytics 4 + Google Consent Mode v2.
-// gtag.js вантажиться завжди; до згоди — cookieless-сигнали (без cookie й ідентифікації),
-// після згоди («Прийняти») — повноцінне вимірювання з cookie.
+// gtag.js вантажиться завжди; до згоди – cookieless-сигнали (без cookie й ідентифікації),
+// після згоди («Прийняти») – повноцінне вимірювання з cookie.
 (function () {
   var GA_ID = "G-YS9JTNL11Q";
   var KEY = "cookieConsent";
@@ -12,8 +12,8 @@
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
 
-  // Consent Mode v2 — стан за замовчуванням (до вибору користувача — denied).
-  // Якщо користувач раніше натиснув «Прийняти» — одразу вмикаємо і аналітику,
+  // Consent Mode v2 – стан за замовчуванням (до вибору користувача – denied).
+  // Якщо користувач раніше натиснув «Прийняти» – одразу вмикаємо і аналітику,
   // і рекламні сигнали (щоб Google Ads рахував конверсії повноцінно, з cookie).
   var granted = (stored === "granted");
   gtag("consent", "default", {
@@ -32,12 +32,12 @@
   gtag("js", new Date());
   gtag("config", GA_ID);
 
-  // Google Ads — робочий акаунт (adv.osadko@gmail.com, 624-250-0421).
+  // Google Ads – робочий акаунт (adv.osadko@gmail.com, 624-250-0421).
   var ADS_ID = "AW-18401189598";
   gtag("config", ADS_ID);
-  // Ярлик конверсії «Призначення зустрічі» — заявка через форму.
+  // Ярлик конверсії «Призначення зустрічі» – заявка через форму.
   var CONV_LABEL2 = "AW-18401189598/Cj8ICMiJ_eQcEN69r8ZE";
-  // Ярлик конверсії «Інтерактивний номер» — клік по телефону або месенджеру.
+  // Ярлик конверсії «Інтерактивний номер» – клік по телефону або месенджеру.
   var CONV_CONTACT = "AW-18401189598/StPvCLyjxJQdEN69r8ZE";
 
   // Викликати В МОМЕНТ успішного звернення (не при завантаженні сторінки).
@@ -112,7 +112,7 @@
     b.innerHTML =
       '<p>Ми використовуємо файли cookie для аналітики та реклами (Google Analytics і Google Ads), ' +
       'щоб покращувати сайт і оцінювати ефективність реклами. ' +
-      'Деталі — у <a href="' + policyUrl + '">Політиці конфіденційності</a>.</p>' +
+      'Деталі – у <a href="' + policyUrl + '">Політиці конфіденційності</a>.</p>' +
       '<div class="cookie-actions">' +
         '<button type="button" class="btn btn-primary ck-accept">Прийняти</button>' +
         '<button type="button" class="btn btn-ghost ck-decline">Відхилити</button>' +
