@@ -2415,39 +2415,41 @@ def render_about(n_articles=0):
             {"@type": "ListItem", "position": 1, "name": "Головна", "item": BASE_URL},
             {"@type": "ListItem", "position": 2, "name": "Про адвоката", "item": url}]},
     ]}, ensure_ascii=False)
-    areas = [("st-130-kupap.html", "Захист водіїв за ст. 130 КУпАП"),
-             ("kryminalnyi-zahyst.html", "Кримінальний захист: допит, обшук, затримання, суд"),
-             ("rozluchennia.html", "Розлучення, аліменти, поділ майна"),
-             ("tsyvilne-pravo.html", "Стягнення боргів і цивільні спори, спадщина"),
-             ("tck.html", "Спори з ТЦК, відстрочка, ВЛК"),
-             ("pensiine-sotsialne.html", "Пенсійні, трудові та адміністративні спори")]
-    lis = "\n".join(f'          <li><a href="../poslugy/{h}">{esc(t)}</a></li>' for h, t in areas)
+    areas = [("st-130-kupap.html", "Ст. 130 КУпАП", "Протокол за керування напідпитку: перевіряю процедуру й відео, захищаю в суді."),
+             ("kryminalnyi-zahyst.html", "Кримінальний захист", "Допит, обшук, затримання, запобіжний захід, суд."),
+             ("rozluchennia.html", "Розлучення та аліменти", "Розірвання шлюбу, аліменти, поділ майна, діти."),
+             ("tsyvilne-pravo.html", "Борги та цивільні спори", "Стягнення боргу, договори, шкода, спадщина."),
+             ("tck.html", "Спори з ТЦК", "Відстрочка, оскарження рішень ТЦК і ВЛК."),
+             ("pensiine-sotsialne.html", "Пенсійні спори", "Відмова в пенсії, перерахунок, соціальні виплати.")]
+    cards = "\n".join(f'    <a class="ab2-card" href="../poslugy/{h}"><b>{esc(t)}</b><span>{esc(d)}</span></a>' for h, t, d in areas)
     arts = f"понад {n_articles // 50 * 50}" if n_articles >= 50 else str(n_articles)
     main = (
         '<main id="main" class="article-page ab2">\n'
         '  <nav class="crumbs" aria-label="Хлібні крихти"><a href="../">Головна</a><span>/</span><span class="cur">Про адвоката</span></nav>\n'
         '  <h1>Адвокат Олександр Осадько</h1>\n'
         '  <div class="ab2-intro">\n'
-        '    <img src="../assets/photo.jpg" alt="Адвокат Олександр Осадько" width="132" height="132" decoding="async">\n'
-        f'    <p>Я адвокат у&nbsp;Києві, {esc(AUTHOR["degree"])}. Веду кожну справу особисто – від першої розмови до&nbsp;рішення суду – '
-        'і&nbsp;пояснюю складне простими словами, щоб ви розуміли, що відбувається і&nbsp;чому.</p>\n'
+        '    <img src="../assets/photo.jpg" alt="Адвокат Олександр Осадько" width="168" height="168" decoding="async">\n'
+        '    <div>\n'
+        '      <p>Веду кожну справу особисто – від першої розмови до&nbsp;рішення суду. Пояснюю складне простими словами.</p>\n'
+        '      <ul class="ab2-facts">\n'
+        f'        <li><b>Статус</b><span>адвокат, {esc(AUTHOR["degree"])}</span></li>\n'
+        '        <li><b>Де працюю</b><span>Київ, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2; онлайн – уся Україна</span></li>\n'
+        '        <li><b>Графік</b><span>Пн–Пт, 9:00–18:00</span></li>\n'
+        '      </ul>\n'
+        '    </div>\n'
         '  </div>\n'
         '  <h2>З чим працюю</h2>\n'
-        '  <ul>\n' + lis.replace("          <li>", "    <li>") + '\n  </ul>\n'
+        '  <div class="ab2-cards">\n' + cards + '\n  </div>\n'
         '  <h2>Як працюю</h2>\n'
-        '  <ul>\n'
-        '    <li><b>Перша консультація безкоштовна.</b> Чесно кажу, чи є перспектива і&nbsp;з&nbsp;чого почати.</li>\n'
-        '    <li><b>Ціна – у&nbsp;договорі до&nbsp;початку роботи.</b> Фіксована сума за справу чи етап; <a href="../vartist/">орієнтовні ціни</a>.</li>\n'
-        '    <li><b>Договір можна укласти дистанційно</b> – через електронний підпис, без візиту в&nbsp;офіс.</li>\n'
-        '    <li><b>Про кожен крок ви знаєте.</b> Повідомляю про засідання, документи й&nbsp;рішення одразу.</li>\n'
-        '    <li><b>Адвокатська таємниця.</b> Усе, що ви розповідаєте, захищено законом.</li>\n'
+        '  <ul class="ab2-princ">\n'
+        '    <li><b>Перша консультація безкоштовна</b><span>Чесно кажу, чи є перспектива і&nbsp;з&nbsp;чого почати.</span></li>\n'
+        '    <li><b>Ціна відома наперед</b><span>Фіксована сума за справу чи етап – у&nbsp;договорі до&nbsp;початку роботи. <a href="../vartist/">Орієнтовні ціни</a></span></li>\n'
+        '    <li><b>Без візиту в&nbsp;офіс</b><span>Договір можна укласти дистанційно, через електронний підпис.</span></li>\n'
+        '    <li><b>Ви знаєте про кожен крок</b><span>Про засідання, документи й&nbsp;рішення повідомляю одразу.</span></li>\n'
+        '    <li><b>Адвокатська таємниця</b><span>Усе, що ви розповідаєте, захищено законом.</span></li>\n'
         '  </ul>\n'
-        '  <h2>Де працюю</h2>\n'
-        '  <p>Офіс у&nbsp;Києві: просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2, Пн–Пт 9:00–18:00. Онлайн консультую клієнтів по&nbsp;всій Україні. '
-        '<a href="../kontakty/">Контакти й&nbsp;мапа</a>.</p>\n'
         '  <h2>Пишу про право простою мовою</h2>\n'
-        f'  <p>На сайті – {arts} моїх статей: що робити на допиті, як стягнути аліменти, як оскаржити рішення ТЦК. '
-        'Кожну норму звіряю з&nbsp;чинним законом і&nbsp;оновлюю статті, коли закон змінюється. <a href="../articles/">Усі статті</a>.</p>\n'
+        f'  <p>На сайті – {arts} моїх статей. Кожну норму звіряю з&nbsp;чинним законом і&nbsp;оновлюю текст, коли закон змінюється. <a href="../articles/">Усі статті</a></p>\n'
         '  <div class="ab2-cta"><a class="e-btn e-call" href="tel:+380934664443"><span>Подзвонити 093&nbsp;466&nbsp;44&nbsp;43</span></a>'
         '<a class="e-btn e-msg" href="../kontakty/"><span>Записатися на консультацію</span></a></div>\n'
         '</main>')
@@ -2553,7 +2555,7 @@ def render_prices():
 # шапку/підвал (site-header/site-footer) або вже нові (hm-head/hm-ft), прибирає
 # бічні кнопки FAB і нижню панель, підключає css/site.css і assets/site.js.
 SITE_CSS_V = "27"
-E_CSS_V = "36"          # css/e.css – дизайн «E» поверх style.css і site.css
+E_CSS_V = "37"          # css/e.css – дизайн «E» поверх style.css і site.css
 SITE_JS_V = "16"
 HM_HEADER = '<header class="hm-head solid hm-static" id="top">\n  <div class="hm-c">\n    <a href="{p}" class="hm-brand"><img src="{p}assets/logo-mark.png" alt="Логотип адвоката Осадька" width="34" height="34"><span>Олександр Осадько<small>Адвокат</small></span></a>\n    <nav class="site-nav" id="nav">\n      <a href="{p}pro-advokata/">Про мене</a>\n      <a href="{p}poslugy/">Послуги</a>\n      <a href="{p}vartist/">Вартість</a>\n      <a href="{p}articles/">Статті</a>\n      <a href="{p}kontakty/">Контакти</a>\n      <a class="nav-cta nav-call" href="tel:+380934664443">Подзвонити 093&nbsp;466&nbsp;44&nbsp;43</a>\n      <a class="nav-cta nav-msg js-chat" href="#">Написати в чат</a>\n    </nav>\n    <button type="button" class="hm-tel js-pick" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i>+38 (093) 466 44 43</button>\n    <button type="button" class="hm-tel-m js-pick" aria-label="Звʼязатися з адвокатом" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>\n    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему (день/ніч)">\n      <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>\n      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>\n    </button>\n    <button class="nav-toggle" id="navToggle" aria-label="Відкрити меню" aria-expanded="false">\n      <span></span><span></span><span></span>\n    </button>\n  </div>\n  <div class="hm-cw hm-cw-head">\n      <div class="hm-menu" id="hmMenuHead" role="menu">\n        <a class="hm-opt hm-o-call" role="menuitem" href="tel:+380934664443"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><span><b>Подзвонити</b><em>+38 (093) 466 44 43</em></span></a>\n        <a class="hm-opt hm-o-tg" role="menuitem" href="https://t.me/adv_osadko" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4 .1-.1 1.3-3.6 8.4-7.6c.4-.3-.1-.5-.6-.2z"/></svg></i><span><b>Telegram</b><em>@adv_osadko</em></span></a>\n        <a class="hm-opt hm-o-vb" role="menuitem" href="viber://chat?number=%2B380934664443"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 1C8.6 1 3.4 1.6 2.6 7.6c-.6 4.4.2 7.7 2.6 9.6v3.6c0 .4.5.6.8.3l2.6-2.6c.9.1 1.9.2 2.9.2 2.8 0 8-.6 8.8-6.6.9-6.6-2.2-11.1-8.9-11.1zm4.8 13.8c-.4.6-1.2 1.2-2 1.1-2.7-.4-5.6-2.7-6.8-5.5-.3-.8.2-1.8.9-2.2.4-.2.8-.1 1.1.2l1 1.4c.2.3.2.8-.1 1.1l-.4.4c.5 1.2 1.4 2.1 2.6 2.6l.4-.4c.3-.3.8-.3 1.1-.1l1.4 1c.3.2.4.7.1 1z"/></svg></i><span><b>Viber</b><em>написати</em></span></a>\n        <a class="hm-opt hm-o-wa" role="menuitem" href="https://wa.me/380934664443" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.548 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.446h.005c6.585 0 11.946-5.359 11.949-11.945a11.821 11.821 0 00-3.479-8.4"/></svg></i><span><b>WhatsApp</b><em>написати</em></span></a>\n      </div>\n  </div>\n</header>'
 
