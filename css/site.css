@@ -1,6 +1,6 @@
 /* ===== Стиль сайту «E» (шапка, вибір звʼязку, підвал, головна) ===== */
-/* Підключається на всіх сторінках поверх css/style.css (body.hm). Класи — з префіксом hm-.
-   Правила з .home — лише для головної. */
+/* Підключається на всіх сторінках поверх css/style.css (body.hm). Класи – з префіксом hm-.
+   Правила з .home – лише для головної. */
 
 body.hm {
   --hm-hero: #1a3a68;          /* тло першого екрана й підвалу */
@@ -221,7 +221,7 @@ body.hm {
 .hm-bigtel em { font-style: normal; font-size: .88rem; color: var(--hm-muted); }
 .hm-msgs { display: flex; flex-wrap: wrap; gap: 10px; }
 .hm-msgs .hm-pill { padding: 15px 22px; }
-/* «Чат на сайті» серед месенджерів — та сама кнопка, лише з заливкою */
+/* «Чат на сайті» серед месенджерів – та сама кнопка, лише з заливкою */
 .hm-msgs .hm-chat { background: var(--hm-blue); color: #fff; }
 .hm-msgs .hm-chat:hover { background: var(--hm-blue-h); color: #fff; filter: none; }
 .hm-contact .hm-form { background: var(--hm-soft); }
@@ -323,7 +323,7 @@ body.hm {
   .hm-ring::before, .hm-ring::after { display: none; }
 }
 
-/* Основний текст — по ширині блоку, як на решті сайту (останній рядок — по лівому краю). */
+/* Основний текст – по ширині блоку, як на решті сайту (останній рядок – по лівому краю). */
 .hm-lead, .hm-big, .hm-txt p, .hm-svc-top p, .hm-sub, .hm-lead2 {
   text-align: justify;
   text-align-last: left;
@@ -360,24 +360,24 @@ body.hm:not(.home) {
   --field: #2c4874;
   --hover: rgba(255, 255, 255, .08);
 }
-/* Шапка на внутрішніх сторінках — одразу біла, липка, з кнопкою телефону */
+/* Шапка на внутрішніх сторінках – одразу біла, липка, з кнопкою телефону */
 .hm-head.hm-static { position: sticky; }
 .hm-head.hm-static .hm-cw-head { display: block; }
-/* Кнопки — «пігулки», як на головній */
+/* Кнопки – «пігулки», як на головній */
 body.hm .btn { border-radius: 60px; font-family: var(--hm-disp); font-weight: 700; }
 body.hm .btn-primary { background: var(--hm-blue); color: #fff; }
 body.hm .btn-primary:hover { background: var(--hm-blue-h); box-shadow: none; }
 body.hm .lp-btn { border-radius: 60px; }
-/* Темні блоки заявки — у тон першого екрана головної */
+/* Темні блоки заявки – у тон першого екрана головної */
 body.hm .lead-cta-inner { background: var(--hm-hero); border-radius: 22px; }
 body.hm:not(.home) .hm-ft { margin-top: 40px; }
-/* Емодзі-іконки в картках послуг — прибрано, як на головній */
+/* Емодзі-іконки в картках послуг – прибрано, як на головній */
 body.hm .cards .card .ic { display: none; }
-/* Кнопка дзвінка — завжди насичено-синя з білим текстом (і в темній темі) */
+/* Кнопка дзвінка – завжди насичено-синя з білим текстом (і в темній темі) */
 body.hm .lp-btn-call, body.hm .mcta-call { background: var(--hm-blue); color: #fff; }
 :root[data-theme="dark"] .hm-ft { border-top: 1px solid rgba(255, 255, 255, .08); }
 
-/* ===== Заголовки — Source Serif 4 (із засічками) ===== */
+/* ===== Заголовки – Source Serif 4 (із засічками) ===== */
 body.hm { --hm-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; }
 body.hm h1, body.hm h2, body.hm h3,
 .hm-big, .hm-num .t, .hm-bigtel b {
@@ -404,27 +404,27 @@ body.hm h1, body.hm h2 { line-height: 1.15; }
 }
 .hm-tel, .hm-tel-m { transition: transform .18s ease, box-shadow .18s ease; }
 .hm-pill:active, .hm-bigtel:active { transform: scale(.97); }
-/* На телефоні — по лівому краю: вузька колонка дає завеликі пробіли при вирівнюванні по ширині */
+/* На телефоні – по лівому краю: вузька колонка дає завеликі пробіли при вирівнюванні по ширині */
 @media (max-width: 640px) {
   .hm-lead, .hm-big, .hm-txt p, .hm-svc-top p, .hm-sub, .hm-lead2 { text-align: left; }
 }
 .hm-txt p.hm-big { font-size: 1.45rem; color: var(--hm-head); line-height: 1.4; margin: 0 0 20px; }
 @media (max-width: 860px) { .hm-txt p.hm-big { font-size: 1.2rem; } }
-/* «Послуги»: заголовок і підпис — у ту саму сітку, що й «Про мене», без порожнечі посередині */
+/* «Послуги»: заголовок і підпис – у ту саму сітку, що й «Про мене», без порожнечі посередині */
 .hm-svc-top { display: grid; grid-template-columns: .85fr 1.15fr; column-gap: 70px; align-items: end; }
 .hm-svc-top p { max-width: none; font-size: 1.12rem; line-height: 1.6; text-align: left; color: var(--hm-muted); }
 @media (max-width: 860px) { .hm-svc-top { grid-template-columns: 1fr; row-gap: 14px; } .hm-svc-top p { font-size: 1.02rem; } }
-/* Заголовок на всю ширину в один рядок: друга частина — курсивом і кольором; підпис — теж на всю ширину */
+/* Заголовок на всю ширину в один рядок: друга частина – курсивом і кольором; підпис – теж на всю ширину */
 .hm-wide { font-size: clamp(1.9rem, 3vw, 2.75rem); letter-spacing: -.4px; }
 .hm-wide span { font-style: italic; font-weight: 400; color: var(--hm-link); }
 .hm-wide + .hm-sub { font-size: 1.32rem; line-height: 1.55; margin-top: 14px; }
 @media (max-width: 860px) { .hm-wide { font-size: 2rem; } .hm-wide span { display: block; } .hm-wide + .hm-sub { font-size: 1.02rem; } }
 /* Перший екран: «Адвокат у Києві» + курсивний рядок «правовий захист без стресу» */
 .hm-hero h1 span { display: block; margin-top: 14px; font-style: italic; font-weight: 400; font-size: .5em; letter-spacing: -.2px; line-height: 1.15; color: var(--hm-accent); }
-/* «Послуги»: як «Памʼятки» — заголовок і підпис на всю ширину */
+/* «Послуги»: як «Памʼятки» – заголовок і підпис на всю ширину */
 .hm-svc-head { margin-bottom: 32px; }
 @media (max-width: 860px) { .hm-hero h1 span { font-size: .58em; margin-top: 10px; } }
-/* «Про мене»: як «Памʼятки» і «Послуги» — заголовок і вступ на всю ширину, далі два абзаци поруч */
+/* «Про мене»: як «Памʼятки» і «Послуги» – заголовок і вступ на всю ширину, далі два абзаци поруч */
 .hm-about .hm-c { display: block; }
 .hm-txt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 26px; }
 .hm-txt2 p { margin: 0; }
@@ -556,7 +556,7 @@ body.hm .hm-ft { padding-bottom: 100px; }
   .hm-ph { height: 250px; }
   .hm-hero h1 { font-size: 2.2rem; }
 }
-/* Нижня панель «Подзвонити / Написати» — на всіх сторінках, лише на телефоні
+/* Нижня панель «Подзвонити / Написати» – на всіх сторінках, лише на телефоні
    (додає assets/site.js). Кнопку чату в куті на телефоні замінює ця панель. */
 .mbar { display: none; }
 @media (max-width: 860px) {
@@ -573,7 +573,7 @@ body.hm .hm-ft { padding-bottom: 100px; }
   body.has-mbar .hc-fab, body.has-mbar .fab { display: none !important; }
   body.has-mbar .cookie-banner { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   body.has-mbar .hc-toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); right: 12px; }
-  /* Банер cookie на телефоні — компактніший, щоб не закривав перший екран */
+  /* Банер cookie на телефоні – компактніший, щоб не закривав перший екран */
   .cookie-banner { padding: 12px 14px; border-radius: 14px; }
   .cookie-banner p { font-size: .8rem; line-height: 1.4; margin-bottom: 10px; }
   .cookie-actions .btn { flex: 1; min-height: 40px; padding: 8px 12px; }
@@ -603,7 +603,7 @@ body.hm .hm-ft { padding-bottom: 100px; }
 /* Послуги на головній: 4 основні напрями (2×2) + картка «Інші напрями» */
 .hm-g2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 860px) { .hm-g2 { grid-template-columns: 1fr; } }
-/* Виділена картка послуги: за замовчуванням — перша (ст. 130); під курсором
+/* Виділена картка послуги: за замовчуванням – перша (ст. 130); під курсором
    виділення переходить на картку, на яку наведено. */
 :root { --hm-card-hi: #dfe7f6; }
 html[data-theme="dark"] { --hm-card-hi: #2d5190; }
@@ -616,7 +616,7 @@ html[data-theme="dark"] { --hm-card-hi: #2d5190; }
   .hm-g:hover > a:first-child:not(:hover) { background: var(--hm-soft); box-shadow: none; }
   .hm-g:hover > a:first-child:not(:hover) h3 { color: var(--hm-head); }
 }
-/* Картка «Інші напрями» — на всю ширину сітки, просто перехід на всі послуги */
+/* Картка «Інші напрями» – на всю ширину сітки, просто перехід на всі послуги */
 .hm-g > a.hm-gmore { grid-column: 1 / -1; padding-bottom: 28px; padding-right: 90px; }
 .hm-g > a.hm-gmore i { top: 50%; bottom: auto; transform: translateY(-50%); }
 @media (max-width: 860px) { .hm-g > a.hm-gmore { padding: 24px 80px 24px 24px; } }

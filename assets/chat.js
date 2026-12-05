@@ -1,14 +1,14 @@
 /* Чат на сайті → Telegram адвоката (Cloudflare Worker, див. worker/chat/).
    Відкривається з меню «Подзвонити / Telegram / …» та кнопки «Чат на сайті» в
    контактах; окремої плаваючої кнопки немає. Відповідь адвоката підтягується
-   опитуванням воркера: часто — коли вікно відкрите, рідко — коли закрите.
-   Поки ENDPOINT порожній — нічого не показується. */
+   опитуванням воркера: часто – коли вікно відкрите, рідко – коли закрите.
+   Поки ENDPOINT порожній – нічого не показується. */
 (function () {
   "use strict";
   var ENDPOINT = window.OSADKO_CHAT_ENDPOINT || "https://osadko-chat.espir3.workers.dev";
   var TS_SITEKEY = "0x4AAAAAAD1Dx9AvRT4v-VoQ";        // Turnstile (той самий, що й у формах)
   var KEY = "osadkoChat";
-  // Окрема іконка чату: "fab" — кнопка в правому нижньому куті, "head" — у шапці, "both", "" — без неї
+  // Окрема іконка чату: "fab" – кнопка в правому нижньому куті, "head" – у шапці, "both", "" – без неї
   var LAUNCHER = window.OSADKO_CHAT_LAUNCHER != null ? window.OSADKO_CHAT_LAUNCHER : "fab";
   if (!ENDPOINT || !window.fetch || !document.querySelector) return;
   ENDPOINT = ENDPOINT.replace(/\/+$/, "");
@@ -46,7 +46,7 @@
       b.textContent = "Чат на сайті";
       box.appendChild(b);
     });
-    // Ряди кнопок месенджерів на сторінках послуг і «Контактах» — окрема кнопка «Чат на сайті»
+    // Ряди кнопок месенджерів на сторінках послуг і «Контактах» – окрема кнопка «Чат на сайті»
     document.querySelectorAll(".lp-btn-vb").forEach(function (vb) {
       var row = vb.parentNode;
       if (!row || row.querySelector(".lp-btn-chat") || (row.nextElementSibling && row.nextElementSibling.classList.contains("lp-btn-chat"))) return;
@@ -54,7 +54,7 @@
       b.type = "button";
       b.className = "lp-btn lp-btn-chat js-chat";
       b.innerHTML = ICON_CHAT + "<span>Чат на сайті</span>";
-      // На «Контактах» ряд вузький — кнопка окремим рядком на всю ширину
+      // На «Контактах» ряд вузький – кнопка окремим рядком на всю ширину
       if (row.classList.contains("contacts-cta")) { b.classList.add("lp-btn-chat-wide"); row.parentNode.insertBefore(b, row.nextSibling); }
       else row.appendChild(b);
     });
@@ -83,7 +83,7 @@
       fab.setAttribute("aria-label", "Написати в чат");
       fab.innerHTML = "<i>" + ICON_CHAT + "</i><span>Написати в чат</span>";
       document.body.appendChild(fab);
-      // Поки видно банер cookie (він унизу екрана) — кнопку не показуємо, щоб не перекривати
+      // Поки видно банер cookie (він унизу екрана) – кнопку не показуємо, щоб не перекривати
       var sync = function () { fab.classList.toggle("hc-hide", !!document.querySelector(".cookie-banner")); };
       sync();
       if (window.MutationObserver) new MutationObserver(sync).observe(document.body, { childList: true });
@@ -153,7 +153,7 @@
   }
 
   function greet() {
-    sys("Добрий день! Опишіть коротко, що сталося. Адвокат Олександр Осадько відповідає особисто, щойно побачить повідомлення. На типові питання — готові відповіді кнопками нижче.", "hc-greet");
+    sys("Добрий день! Опишіть коротко, що сталося. Адвокат Олександр Осадько відповідає особисто, щойно побачить повідомлення. На типові питання – готові відповіді кнопками нижче.", "hc-greet");
     chips();
   }
 
@@ -180,7 +180,7 @@
       .catch(function () {});
   }
   // Шаблонна довідка за ключовими словами в повідомленні відвідувача (не ШІ):
-  // одна відповідь на повідомлення, кожна тема — не більше разу за розмову
+  // одна відповідь на повідомлення, кожна тема – не більше разу за розмову
   function autoRef(text) {
     var t = String(text || "").toLowerCase().replace(/[’ʼ`]/g, "'");
     st.ref = st.ref || [];
@@ -219,7 +219,7 @@
       a.href = c.link[1]; a.textContent = c.link[0] + " →"; a.className = "hc-faq-a";
       el.appendChild(a);
     }
-    if (c.focus) { ta.placeholder = "+380… — ваш номер телефону"; ta.focus(); }
+    if (c.focus) { ta.placeholder = "+380… – ваш номер телефону"; ta.focus(); }
     body.scrollTop = body.scrollHeight;
     if (window.osadkoTrack) window.osadkoTrack("chat_chip", { q: c.q });
   }
@@ -333,7 +333,7 @@
 
   function askContact() {
     if (st.contact || panel.querySelector(".hc-ask")) return;
-    var el = sys("Дякую, повідомлення отримав. Залиште, будь ласка, телефон або нік у Telegram — щоб я міг відповісти, навіть якщо ви закриєте сторінку.", "hc-ask");
+    var el = sys("Дякую, повідомлення отримав. Залиште, будь ласка, телефон або нік у Telegram – щоб я міг відповісти, навіть якщо ви закриєте сторінку.", "hc-ask");
     var f = document.createElement("form");
     f.className = "hc-cform";
     f.innerHTML = '<input type="text" inputmode="tel" autocomplete="tel" maxlength="100" placeholder="+380… або @нік" aria-label="Телефон або Telegram"><button type="submit">Зберегти</button>';
@@ -348,7 +348,7 @@
       post({ sid: st.sid, contact: v }).then(function () {
         st.contact = 1; save();
         f.remove();
-        sys("Дякую! Контакт збережено — я звʼяжуся з вами.");
+        sys("Дякую! Контакт збережено – я звʼяжуся з вами.");
         if (window.osadkoTrack) window.osadkoTrack("chat_contact");
       }).catch(function () { f.querySelector("button").disabled = false; failNote(); });
     });
@@ -372,7 +372,7 @@
   function pageTitle() {
     var path = location.pathname.replace(/index\.html$/, "");
     if (path === "/" || path === "") return "Головна";
-    var t = (document.title || "").split(/ [—|–] /)[0].replace(/^Адвокат:\s*/i, "").trim();
+    var t = (document.title || "").split(/ [–|–] /)[0].replace(/^Адвокат:\s*/i, "").trim();
     return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
   }
 
@@ -442,13 +442,13 @@
       el.classList.remove("hc-pending");
       el.classList.add("hc-err");
       if (!ta.value) { ta.value = text; grow(); }
-      if (e && e.code === "rate") sys("Забагато повідомлень поспіль — зачекайте хвилину, будь ласка.");
+      if (e && e.code === "rate") sys("Забагато повідомлень поспіль – зачекайте хвилину, будь ласка.");
       else failNote();
       if (first && window.turnstile && tsWidget) { try { window.turnstile.reset(tsWidget); } catch (x) {} tsToken = ""; }
     }).then(function () { sending = false; sendBtn.disabled = false; });
   }
 
-  // «Помічник друкує…» — поки готується автовідповідь (не довше 45 с)
+  // «Помічник друкує…» – поки готується автовідповідь (не довше 45 с)
   var typingEl = null, typingTo = null;
   function typing(on) {
     clearTimeout(typingTo);
@@ -559,7 +559,7 @@
   }
 
   // Повідомлення, що вже є в розмові, при новому завантаженні сторінки
-  // показуємо з початку (after=0) — st.after скидається.
+  // показуємо з початку (after=0) – st.after скидається.
   st.after = 0;
 
   document.addEventListener("click", function (e) {

@@ -61,7 +61,7 @@
   --hover-soft: rgba(255, 255, 255, .11);
   --mcta-bg: rgba(34, 49, 78, .92);
 
-  /* Кольори категорій — освітлені для читабельності на темному фоні */
+  /* Кольори категорій – освітлені для читабельності на темному фоні */
   --c-civil: #6ea8fe;
   --c-family: #f472b6;
   --c-labor: #fbbf24;
@@ -77,7 +77,7 @@
 :root[data-theme="dark"] body { -webkit-font-smoothing: antialiased; }
 :root[data-theme="dark"] img.photo,
 :root[data-theme="dark"] .visual-card .photo { filter: brightness(.94); }
-/* Елементи, що в світлій темі мали темний фон var(--ink) — у темній лишаємо контрастними */
+/* Елементи, що в світлій темі мали темний фон var(--ink) – у темній лишаємо контрастними */
 :root[data-theme="dark"] .site-nav .nav-cta { background: var(--blue); }
 :root[data-theme="dark"] .site-nav .nav-cta:hover { background: var(--blue2); color: #06101f; }
 :root[data-theme="dark"] .contacts-card { background: var(--card); border: 1px solid var(--line); }
@@ -87,7 +87,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Заборонити iOS Safari «роздувати» шрифт (font boosting) — саме через це на
+  /* Заборонити iOS Safari «роздувати» шрифт (font boosting) – саме через це на
      деяких iPhone заголовки в картці контактів виходили за правий край екрана. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -100,7 +100,7 @@ body {
   line-height: 1.6;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
-  /* Захист від горизонтального «виповзання» контенту. clip (а не hidden) —
+  /* Захист від горизонтального «виповзання» контенту. clip (а не hidden) –
      щоб не створювати scroll-контейнер і не ламати sticky-шапку. */
   overflow-x: clip;
 }
@@ -259,7 +259,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 .btn-ghost { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--blue2); color: var(--blue); }
 
-/* Рядок тем-хабів під картками послуг — компактна альтернатива дублюючим карткам */
+/* Рядок тем-хабів під картками послуг – компактна альтернатива дублюючим карткам */
 .topic-strip { margin: 0 0 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .topic-strip-label { font-size: .92rem; color: var(--muted); margin-right: 4px; }
 .topic-chip {
@@ -306,7 +306,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 
 /* Крапка, що пульсує колом (живий індикатор) */
 
-/* Градієнтний текст, що «друкується» по літері (курсор — під час набору) */
+/* Градієнтний текст, що «друкується» по літері (курсор – під час набору) */
 
 
 @keyframes eyebrowCaret { 50% { border-right-color: transparent; } }
@@ -321,7 +321,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 .hero h1 .accent { color: var(--blue); }
 .hero-lead { color: var(--muted); max-width: 44ch; margin-bottom: 34px; font-size: 1.08rem; }
 .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-/* На мобільному — кнопка й «Мої послуги» в один рядок */
+/* На мобільному – кнопка й «Мої послуги» в один рядок */
 @media (max-width: 520px) {
   .hero-actions { flex-wrap: nowrap; gap: 12px; }
   .hero-actions .btn { padding: 13px 18px; font-size: .9rem; white-space: nowrap; }
@@ -363,11 +363,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 .lead-form { margin-top: 16px; display: grid; gap: 10px; }
 .lead-form label { display: grid; gap: 5px; font-size: .82rem; font-weight: 500; color: #cbd5e8; }
 .cf-turnstile { margin-top: 2px; min-height: 65px; }
-/* Turnstile у формі — гнучкий розмір (flexible): віджет розтягується на всю
+/* Turnstile у формі – гнучкий розмір (flexible): віджет розтягується на всю
    ширину картки (мін. 300px, висота 65px). */
 .cf-turnstile[data-size="flexible"] { width: 100%; min-height: 65px; }
 .cf-turnstile[data-size="flexible"] iframe { width: 100% !important; }
-/* Поки віджет Turnstile не завантажився (порожній div) — не резервувати місце,
+/* Поки віджет Turnstile не завантажився (порожній div) – не резервувати місце,
    щоб під textarea не «провисав» порожній проміжок перед кнопкою. Коли Cloudflare
    вставить свій iframe, слот перестане бути порожнім і місце відкриється. */
 .cf-turnstile:empty { display: none; }
@@ -412,9 +412,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
   transition: transform .15s ease, filter .15s ease;
 }
 
-/* Контакти: перехід до форми консультації (сторінка /kontakty/ — довідкова). */
+/* Контакти: перехід до форми консультації (сторінка /kontakty/ – довідкова). */
 /* /kontakty/ ліва картка: заповнити висоту, більший текст, кнопка на всю ширину */
-/* Сторінка /kontakty/ — дві симетричні картки (варіант A). */
+/* Сторінка /kontakty/ – дві симетричні картки (варіант A). */
 .contacts-grid > .contacts-card { display: flex; flex-direction: column; }
 .contacts-grid > .contacts-card p { text-align: left; hyphens: manual; }
 .contacts-consult { margin-top: auto; padding-top: 12px; }
@@ -454,8 +454,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 }
 .section-title { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 600; margin-bottom: 12px; }
 .section-sub { color: var(--muted); }
-/* Вирівнювання описових абзаців по ширині (останній рядок — ліворуч).
-   Лише багаторядкові описові абзаци; заголовки, списки, дати й підписи — ні. */
+/* Вирівнювання описових абзаців по ширині (останній рядок – ліворуч).
+   Лише багаторядкові описові абзаци; заголовки, списки, дати й підписи – ні. */
 .about-text p,
 .section-sub,
 .contacts-card p,
@@ -471,7 +471,7 @@ p.body-reveal,
   hyphens: manual;
 }
 /* На вузьких екранах вирівнювання по ширині створює завеликі проміжки й
-   притискає текст до правого краю. Тому на мобільних — по лівому краю з
+   притискає текст до правого краю. Тому на мобільних – по лівому краю з
    природним «рваним» правим краєм (більше повітря справа). */
 @media (max-width: 640px) {
   .about-text p,
@@ -640,7 +640,7 @@ p.body-reveal,
   -webkit-tap-highlight-color: transparent;
 }
 .fab-btn svg { width: 24px; height: 24px; fill: currentColor; }
-/* Ефект наведення — лише для пристроїв з мишкою, щоб на тачскріні він не
+/* Ефект наведення – лише для пристроїв з мишкою, щоб на тачскріні він не
    «залипав» і не гальмував реакцію на дотик. */
 @media (hover: hover) {
   .fab-btn:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 14px 32px rgba(11, 31, 58, .34); filter: brightness(1.05); }
@@ -654,7 +654,7 @@ p.body-reveal,
 .fab.open .fab-group .fab-btn:nth-child(3) { animation-delay: .08s; }
 .fab.open .fab-group .fab-btn:nth-child(4) { animation-delay: .11s; }
 @keyframes fabPop { from { opacity: 0; transform: translateY(14px) scale(.5); } to { opacity: 1; transform: none; } }
-/* Кнопка-перемикач: іконка чергується трубка ↔ конверт; у відкритому стані — хрестик */
+/* Кнопка-перемикач: іконка чергується трубка ↔ конверт; у відкритому стані – хрестик */
 .fab-toggle .fab-swap { position: relative; display: block; width: 28px; height: 28px; }
 .fab-toggle .fi { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fab-toggle .fi-phone, .fab-toggle .fi-mail { transform-origin: center; }
@@ -743,7 +743,7 @@ a.card { text-decoration: none; color: inherit; display: block; }
 .card .more span { display: inline-block; transition: transform .25s; }
 a.card:hover .more span { transform: translateX(5px); }
 
-/* Honeypot — приховане поле-пастка для ботів */
+/* Honeypot – приховане поле-пастка для ботів */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* ===== Підвал ===== */
@@ -764,7 +764,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .reveal.in { animation: revealIn .7s cubic-bezier(.2,.7,.3,1) both; }
 @keyframes revealIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-/* Каскадна (stagger) поява карток у сітках — зʼявляються одна за одною.
+/* Каскадна (stagger) поява карток у сітках – зʼявляються одна за одною.
    Лише сітки карток; вертикальні списки (кроки, ситуації) без stagger, щоб
    текст не «стрибав» під час появи. */
 :is(.cards, .articles, .lp-benefits) > .reveal.in { animation-duration: .55s; }
@@ -899,9 +899,9 @@ a.card:hover .more span { transform: translateX(5px); }
 .lp .container { max-width: 900px; }
 /* Блок форми-CTA (.lead-cta) не має власного .container, тож на широких екранах
    тягнувся на всю ширину. Обмежуємо тією ж шириною, що й решта секцій LP, і
-   центруємо — щоб сторінка виглядала цілісно, а поля форми не розтягувались. */
+   центруємо – щоб сторінка виглядала цілісно, а поля форми не розтягувались. */
 .lp .lead-cta { max-width: 900px; margin-left: auto; margin-right: auto; padding: 0 28px; }
-/* Секція з сіткою карток на сторінці «Послуги» — повна ширина, як на головній
+/* Секція з сіткою карток на сторінці «Послуги» – повна ширина, як на головній
    (текстові блоки лишаються вузькими 900px для читабельності). */
 .lp .container-wide { max-width: 1160px; }
 .lp-hero {
@@ -915,7 +915,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .lp-hero-tight { padding-bottom: 20px; border-bottom: 0; }
 .lp-hero-tight .lp-sub { margin-bottom: 0; }
 .lp-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); text-wrap: balance; margin-bottom: 14px; }
-/* Описи вступів займають усю ширину блоку (по ширині, без вузького max-width) —
+/* Описи вступів займають усю ширину блоку (по ширині, без вузького max-width) –
    так текст «заповнює» блок і не лишає порожнечі праворуч. На мобільних justify
    вимикається окремим медіа-запитом (по лівому краю). */
 .lp-sub { font-size: 1.15rem; color: var(--text); margin-bottom: 24px; }
@@ -932,7 +932,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .lp-btn-wa { background: #25d366; color: #06331b; }
 .lp-btn-vb { background: #7360f2; color: #fff; }
 .lp-note { margin: 16px 0 0; color: var(--muted); font-size: .98rem; line-height: 1.5; }
-/* Блок довіри/оферу під CTA у героі лендінгів — піднімає конверсію:
+/* Блок довіри/оферу під CTA у героі лендінгів – піднімає конверсію:
    безкоштовна консультація, статус адвоката, конфіденційність. */
 .lp-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 18px 0 0; }
 .lp-trust li {
@@ -943,7 +943,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .lp-trust li::before { content: "✓"; color: var(--blue); font-weight: 800; }
 .lp-trust .lp-trust-hi { background: var(--blue); border-color: var(--blue); color: #fff; }
 .lp-trust .lp-trust-hi::before { content: "★"; color: #ffd35a; }
-/* Кнопки месенджерів у картці контактів/консультації — завжди в один рядок,
+/* Кнопки месенджерів у картці контактів/консультації – завжди в один рядок,
    рівні за шириною. На телефонах підписи ховаються (лишаються іконки). */
 .contacts-cta { flex-wrap: nowrap; gap: 8px; margin: 4px 0 22px; }
 .contacts-cta .lp-btn { flex: 1 1 0; min-width: 0; gap: 7px; padding: 11px 4px; font-size: .9rem; white-space: nowrap; overflow: hidden; }
@@ -953,7 +953,7 @@ a.card:hover .more span { transform: translateX(5px); }
   .contacts-cta .lp-btn { padding: 13px 0; }
   .contacts-cta .lp-btn svg { width: 20px; height: 20px; }
 }
-/* Лише вертикальні відступи — горизонтальні (0 28px) успадковуються від
+/* Лише вертикальні відступи – горизонтальні (0 28px) успадковуються від
    .container, інакше на мобільних заголовки й текст притискаються до краю. */
 .lp-section { padding-top: 40px; padding-bottom: 8px; }
 .lp-section > h2 { font-size: 1.5rem; margin-bottom: 22px; text-wrap: balance; }
@@ -995,7 +995,7 @@ a.card:hover .more span { transform: translateX(5px); }
 :root[data-theme="dark"] .lp-final { background: var(--card); }
 .lp-final h2 { font-size: 1.6rem; margin-bottom: 12px; text-wrap: balance; }
 .lp-final > .container > p { color: var(--text); margin-bottom: 22px; }
-/* Основний абзац фінального заклику — по ширині блоку (як інші описи). */
+/* Основний абзац фінального заклику – по ширині блоку (як інші описи). */
 .lp-final > .container > p:not(.lp-more) { text-align: justify; text-align-last: left; hyphens: manual; }
 @media (max-width: 640px) {
   .lp-final > .container > p:not(.lp-more) { text-align: left; hyphens: manual; }
@@ -1020,7 +1020,7 @@ a.card:hover .more span { transform: translateX(5px); }
   .section { padding: 44px 0; }
 }
 @media (max-width: 620px) {
-  /* Вужчі відступи картки на телефоні — щоб віджет captcha і кнопки мали більше
+  /* Вужчі відступи картки на телефоні – щоб віджет captcha і кнопки мали більше
      місця й не притискалися до краю. */
   .contacts-card { padding: 28px 20px; }
   .site-nav {
@@ -1350,7 +1350,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .hero-text > .hero-actions { animation-delay: .39s; }
 .hero-text > .hero-feats   { animation-delay: .48s; }
 .hero-visual               { animation-delay: .22s; }
-/* LCP: hero-елементи не згасають з opacity:0 (Lighthouse інакше фіксує LCP пізно) —
+/* LCP: hero-елементи не згасають з opacity:0 (Lighthouse інакше фіксує LCP пізно) –
    лишається лише легкий слайд угору, а фото й H1 малюються одразу. */
 @keyframes heroIn { from { transform: translateY(18px); } to { transform: none; } }
 
@@ -1359,7 +1359,7 @@ a.card:hover .more span { transform: translateX(5px); }
 
 /* Лічильник статей (щоб ширина не «стрибала» під час підрахунку) */
 .stat-count { font-variant-numeric: tabular-nums; }
-/* Напис у кнопці «Переглянути всі N статті» — єдина фраза (а не 3 flex-елементи),
+/* Напис у кнопці «Переглянути всі N статті» – єдина фраза (а не 3 flex-елементи),
    щоб число не «випадало» в окрему колонку й текст переносився по центру. */
 .btn-label { text-align: center; }
 
@@ -1369,7 +1369,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .cat-grid .reveal:nth-child(3n+3),
 .related-grid .reveal:nth-child(3n+3) { animation-delay: .14s; }
 
-/* Плавна поява тексту статті (лише коли працює JS — інакше текст видно одразу) */
+/* Плавна поява тексту статті (лише коли працює JS – інакше текст видно одразу) */
 .js .article-page .body-reveal { opacity: 0; }
 .js .article-page .body-reveal.in { animation: bodyReveal .6s ease both; }
 @keyframes bodyReveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -1439,7 +1439,7 @@ a.card:hover .more span { transform: translateX(5px); }
   text-decoration: none;
 }
 .mcta-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-/* Дуже вузькі екрани — ще трохи стиснути, щоб «Консультація» не виходила за край */
+/* Дуже вузькі екрани – ще трохи стиснути, щоб «Консультація» не виходила за край */
 @media (max-width: 380px) {
   .mcta { padding-left: 10px; padding-right: 10px; gap: 8px; }
   .mcta-btn { font-size: .85rem; gap: 6px; padding: 12px 6px; }
@@ -1480,14 +1480,14 @@ a.card:hover .more span { transform: translateX(5px); }
 .contacts-benefits li { display: flex; align-items: flex-start; gap: 10px; color: #cdd6e6; font-size: .98rem; line-height: 1.45; }
 .contacts-benefits .bcheck { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: #7c8cff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* /kontakty/: блок «Як я працюю» — заповнює ліву картку. */
+/* /kontakty/: блок «Як я працюю» – заповнює ліву картку. */
 .how-steps { margin-top: 24px; }
 .how-title { color: #fff; font-size: 1.05rem; margin: 0 0 14px; }
 .how-steps ol { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 14px; }
 .how-steps li { position: relative; counter-increment: step; padding-left: 44px; min-height: 30px; display: flex; align-items: center; color: #cdd6e6; font-size: .98rem; line-height: 1.4; }
 .how-steps li::before { content: counter(step); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(124,140,255,.18); color: #a9b6ff; font-weight: 700; font-size: .95rem; display: flex; align-items: center; justify-content: center; }
 
-/* Кнопки лівої (месенджери) і правої (відправка) колонок — на одній висоті.
+/* Кнопки лівої (месенджери) і правої (відправка) колонок – на одній висоті.
    Ліворуч месенджери притиснуто донизу; праворуч поле «ситуація» розтягується,
    заповнюючи форму, тож Turnstile+кнопка стають унизу без розриву. */
 .contacts-split-intro .contacts-cta { margin-top: auto; margin-bottom: 0; }
@@ -1496,7 +1496,7 @@ a.card:hover .more span { transform: translateX(5px); }
 .contacts-split-form .lead-form > label:last-of-type { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px; }
 .contacts-split-form .lead-form > label:last-of-type textarea { flex: 1 1 auto; min-height: 90px; resize: vertical; }
 
-/* Сторінка /kontakty/: секція одразу під шапкою — менші відступи, без верхньої лінії. */
+/* Сторінка /kontakty/: секція одразу під шапкою – менші відступи, без верхньої лінії. */
 .section--contactpage { padding: 28px 0 40px; border-top: 0; }
 @media (max-width: 860px) { .section--contactpage { padding: 20px 0 32px; } }
 
