@@ -2165,7 +2165,7 @@ SERVICE_ICON = {
 CONTACT_LINES = """      <div class="contact-item">
         <span class="ci-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
         <div><span class="label">Адреса офісу</span>
-          <a class="value" href="https://maps.google.com/?q=просп.%20Повітряних%20Сил%2C%2020%2F1%2C%20Київ" target="_blank" rel="noopener">03049, м. Київ, просп. Повітряних Сил, 20/1, оф. 2</a></div>
+          <a class="value" href="https://www.google.com/maps?cid=13536866130493159845&hl=uk" target="_blank" rel="noopener">03049, м. Київ, просп. Повітряних Сил, 20/1, оф. 2</a></div>
       </div>
       <div class="contact-item">
         <span class="ci-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
@@ -2183,7 +2183,7 @@ CONTACT_LINES = """      <div class="contact-item">
           <span class="value">Пн–Пт, 9:00–18:00</span></div>
       </div>
       <div class="contact-map">
-        <iframe title="Мапа: офіс на просп. Повітряних Сил, 20/1, Київ" loading="lazy" src="https://maps.google.com/maps?q=просп.%20Повітряних%20Сил%2C%2020%2F1%2C%20Київ&hl=uk&z=16&output=embed"></iframe>
+        <iframe title="Мапа: офіс на просп. Повітряних Сил, 20/1, Київ" loading="lazy" src="https://maps.google.com/maps?q=%D0%90%D0%B4%D0%B2%D0%BE%D0%BA%D0%B0%D1%82%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9E%D1%81%D0%B0%D0%B4%D1%8C%D0%BA%D0%BE&cid=13536866130493159845&hl=uk&z=17&output=embed"></iframe>
       </div>"""
 
 
@@ -2280,7 +2280,7 @@ def render_contacts():
         '  </section>\n'
         '  <section class="kp-info"><div class="hm-c">\n'
         '    <div class="kp-lines">\n'
-        '      <div><b>Адреса офісу</b><a href="https://maps.google.com/?q=просп.%20Повітряних%20Сил%2C%2020%2F1%2C%20Київ" target="_blank" rel="noopener">03049, м. Київ, Соломʼянський район, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2</a></div>\n'
+        '      <div><b>Адреса офісу</b><a href="https://www.google.com/maps?cid=13536866130493159845&hl=uk" target="_blank" rel="noopener">03049, м. Київ, Соломʼянський район, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2</a></div>\n'
         '      <div><b>Графік роботи</b><span>Пн–Пт, 9:00–18:00</span></div>\n'
         '      <div><b>E-mail</b><a href="mailto:adv.osadko@gmail.com">adv.osadko@gmail.com</a></div>\n'
         '    </div>\n'
