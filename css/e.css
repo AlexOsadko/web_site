@@ -683,14 +683,28 @@ body.hm .kp-lines a.kp-local { display: table; margin-top: 8px; font-size: 15px;
 body.hm .hm-ft a.hm-fi { display: inline-flex; align-items: center; gap: 10px; }
 
 /* ---------- Сторінка «Про адвоката» ---------- */
-.ab2-intro { display: flex; gap: 24px; align-items: center; margin: 8px 0 8px; }
-.ab2-intro img { width: 132px; height: 132px; flex: none; object-fit: cover; object-position: center 15%; }
-body.hm .article-page .ab2-intro p { margin: 0; font-size: 21px; line-height: 1.6; }
+.ab2-intro { display: flex; gap: 32px; align-items: flex-start; margin: 12px 0 8px; }
+.ab2-intro img { width: 168px; height: 168px; flex: none; object-fit: cover; object-position: center 15%; }
+body.hm .article-page .ab2-intro p { margin: 0 0 18px; font-size: 22px; line-height: 1.5; color: var(--e-ink); }
+body.hm .article-page ul.ab2-facts, body.hm .article-page ul.ab2-princ { list-style: none; margin: 0; padding: 0; }
+body.hm .article-page .ab2-facts li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 9px 0; margin: 0; border-top: 1px solid var(--e-line); font-family: var(--e-body-font); font-size: 16px; line-height: 1.45; }
+.ab2-facts b { font-weight: 700; color: var(--e-muted); }
+.ab2-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; }
+body.hm .article-page a.ab2-card { display: block; padding: 18px 20px; border: 1px solid var(--e-line); text-decoration: none; border-bottom: 1px solid var(--e-line); transition: border-color .15s; }
+body.hm .article-page a.ab2-card:hover, body.hm .article-page a.ab2-card:focus-visible { border-color: var(--e-ink); }
+.ab2-card b { display: block; font-family: var(--e-head-font); font-weight: 500; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; color: var(--e-ink); margin-bottom: 4px; }
+.ab2-card span { display: block; font-family: var(--e-body-font); font-size: 16px; line-height: 1.45; color: var(--e-muted); }
+body.hm .article-page .ab2-princ li { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 14px 0; margin: 0; border-top: 1px solid var(--e-line); font-family: var(--e-body-font); font-size: 17px; line-height: 1.5; }
+body.hm .article-page .ab2-princ li:last-child { border-bottom: 1px solid var(--e-line); }
+.ab2-princ b { font-family: var(--e-head-font); font-weight: 500; font-size: 18px; text-transform: uppercase; letter-spacing: .02em; color: var(--e-ink); }
 .ab2-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 8px; }
 @media (max-width: 640px) {
-  .ab2-intro { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .ab2-intro img { width: 104px; height: 104px; }
+  .ab2-intro { flex-direction: column; gap: 18px; }
+  .ab2-intro img { width: 120px; height: 120px; }
   body.hm .article-page .ab2-intro p { font-size: 19px; }
+  body.hm .article-page .ab2-facts li { grid-template-columns: 1fr; gap: 2px; }
+  .ab2-cards { grid-template-columns: 1fr; }
+  body.hm .article-page .ab2-princ li { grid-template-columns: 1fr; gap: 4px; }
 }
 
 /* ---------- Калькулятор судового збору ---------- */
