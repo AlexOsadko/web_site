@@ -47,6 +47,8 @@ def date_label(iso):
 AUTHOR = {
     "name": "Олександр Осадько",
     "job": "Адвокат",
+    "degree": "кандидат юридичних наук",   # науковий ступінь: видимий у підписі автора й у розмітці
+    "degree_short": "к.\u00a0ю.\u00a0н.",
     "city": "Київ",
     "photo": "assets/photo.jpg",
     "bio": ("Веду справи особисто – від першої консультації до результату. "
@@ -79,6 +81,11 @@ def author_person_ld():
             d, m, y = AUTHOR["license_date"].split(".")
             cred["dateCreated"] = f"{y}-{m}-{d}"
         p["hasCredential"] = cred
+    if AUTHOR.get("degree"):
+        deg = {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree",
+               "name": AUTHOR["degree"][0].upper() + AUTHOR["degree"][1:]}
+        p["honorificSuffix"] = AUTHOR["degree_short"].replace("\u00a0", " ")
+        p["hasCredential"] = [p["hasCredential"], deg] if p.get("hasCredential") else deg
     return p
 
 
@@ -89,7 +96,7 @@ def author_box_html(prefix="../"):
     <div class="author-info">
       <p class="author-kicker">Автор статті</p>
       <p class="author-name">{esc(AUTHOR['name'])}</p>
-      <p class="author-role">{esc(AUTHOR['job'])} · {esc(AUTHOR['city'])} та вся Україна</p>
+      <p class="author-role">{esc(AUTHOR['job'])}, {esc(AUTHOR['degree'])} · {esc(AUTHOR['city'])} та вся Україна</p>
       <p class="author-bio">{esc(AUTHOR['bio'])}</p>
       <p class="author-links"><a href="{prefix}pro-advokata/">Про мене</a><a href="{prefix}#contacts">Записатися на консультацію</a></p>
     </div>
@@ -961,7 +968,7 @@ ARTICLE_PAGE = """<!DOCTYPE html>
   </nav>
   <span class="cat cat-{cat}">{catname}</span>
   <h1>{h1}</h1>
-  <p class="meta-line">Оновлено: {date} · <span>⏱ {read} хв читання</span> · <a href="#author">Адвокат Олександр Осадько</a></p>
+  <p class="meta-line">Оновлено: {date} · <span>⏱ {read} хв читання</span> · <a href="#author">Адвокат Олександр Осадько, к.&nbsp;ю.&nbsp;н.</a></p>
 
 {body}
 
@@ -1648,7 +1655,7 @@ def write_llms(arts, landings):
          "Статті пояснюють право простою мовою; вони мають інформаційний характер "
          "і не є юридичною консультацією у конкретній справі.", "",
          "## Про адвоката", "",
-         f"- {AUTHOR['name']} – {AUTHOR['job'].lower()}, {AUTHOR['city']}. {AUTHOR['bio']}"]
+         f"- {AUTHOR['name']} – {AUTHOR['job'].lower()}, {AUTHOR['degree']}, {AUTHOR['city']}. {AUTHOR['bio']}"]
     if AUTHOR["license_no"]:
         lic = f"- Свідоцтво про право на заняття адвокатською діяльністю {AUTHOR['license_no']}"
         if AUTHOR["license_date"]:
