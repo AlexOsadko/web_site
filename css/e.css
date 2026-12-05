@@ -682,6 +682,17 @@ body.hm .kp-lines a.kp-local { display: table; margin-top: 8px; font-size: 15px;
 /* Футер: значок пошти не прилипає до адреси (inline-block з .hm-ft a перебивав flex) */
 body.hm .hm-ft a.hm-fi { display: inline-flex; align-items: center; gap: 10px; }
 
+/* ---------- Сторінка «Про адвоката» ---------- */
+.ab2-intro { display: flex; gap: 24px; align-items: center; margin: 8px 0 8px; }
+.ab2-intro img { width: 132px; height: 132px; flex: none; object-fit: cover; object-position: center 15%; }
+body.hm .article-page .ab2-intro p { margin: 0; font-size: 21px; line-height: 1.6; }
+.ab2-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 8px; }
+@media (max-width: 640px) {
+  .ab2-intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ab2-intro img { width: 104px; height: 104px; }
+  body.hm .article-page .ab2-intro p { font-size: 19px; }
+}
+
 /* ---------- Калькулятор судового збору ---------- */
 .zb-top { padding: 44px 0 36px; }
 body.hm .zb-top h1 { margin: 0 0 14px; }
