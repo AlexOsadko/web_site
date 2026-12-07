@@ -2693,7 +2693,12 @@ function fillTemplateXml(xml, D){
     xml=setRunText(xml,"«Вартість_послуг_прописом»",2, typographyText(". "+String(D.payText||"").trim()));
     xml=dropParagraph(xml,"«Порядок_оплати»");
   }else{
-    if(!D.hoursText) xml=setRunText(xml,"«Вартість_послуг_прописом»",2,".");
+    /* Погодинна оплата: на день укладення угоди час і сума лише орієнтовні — остаточні фіксує Акт. */
+    const EST_TAIL=typographyText(" Остаточні обсяг часу та вартість визначаються за фактично витраченим Адвокатом часом за погодинною ставкою, встановленою цією Додатковою угодою, і зазначаються в Акті. Про перевищення орієнтовного обсягу часу більш як на 20 % Адвокат повідомляє Клієнта заздалегідь.");
+    xml=setRunText(xml,"«Вартість_послуг_прописом»",0,
+      "Орієнтовна вартість правничої (правової) допомоги за цією Додатковою угодою складає: ");
+    xml=setRunText(xml,"«Вартість_послуг_прописом»",2,
+      D.hoursText ? ". Орієнтовний обсяг часу Адвоката: «Загальний_час»"+EST_TAIL : "."+EST_TAIL);
   }
   if(!D.propor) xml=dropParagraph(xml,"вартість послуг Адвоката є");
   if(!D.kep) xml=dropParagraph(xml,"кваліфікованого електронного підпису");
@@ -4311,7 +4316,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-03.4";
+const GEN_VERSION="2026-12-07.1";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
