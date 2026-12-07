@@ -2127,13 +2127,16 @@ function splitBody(xml){
   return {head, parts, breaks, tail};
 }
 /* збирає body з указаних частин; між ними — оригінальні розриви сторінки */
-function joinParts(sp, idxs){
+function joinParts(sp, idxs, final){
   let out=sp.head;
   idxs.forEach((idx,k)=>{
     out+=sp.parts[idx];
-    if(k<idxs.length-1) out += PAGE_START_P;
+    /* Проміжні збирання лишають оригінальний розрив сторінки: за ним документ потім знову ділять на частини.
+       «Абзац з нової сторінки» ставимо лише в остаточному файлі — інакше частини перестають розпізнаватися
+       і у файл потрапляє весь шаблон разом з угодою про розірвання. */
+    if(k<idxs.length-1) out += final ? PAGE_START_P : (sp.breaks[idx] || PAGE_BREAK_P);
   });
-  return signRowsTogether(out+sp.tail);
+  return final ? signRowsTogether(out+sp.tail) : out+sp.tail;
 }
 /* Розрив сторінки всередині абзацу давав порожню сторінку, коли попередня частина закінчувалась
    у самому низу аркуша: абзац із розривом переходив на новий аркуш і вже там «рвав» сторінку.
@@ -2179,7 +2182,7 @@ function keepParts(xml, idxs){
   if(!sp || sp.parts.length!==expectedPartCount()) return xml; // структура не розпізнана — повний документ
   const keep=(idxs||[]).map(docPart).sort((a,b)=>a-b).filter(i=>i>=0&&i<sp.parts.length);
   if(!keep.length) return xml;
-  return joinParts(sp, keep);
+  return joinParts(sp, keep, true);
 }
 /* у Рахунку-фактурі сума береться з Акта (фактично надані послуги),
    а не із загальної вартості за Додатковою угодою */
@@ -4316,7 +4319,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-07.1";
+const GEN_VERSION="2026-12-07.2";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
