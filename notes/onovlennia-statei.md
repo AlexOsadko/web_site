@@ -72,18 +72,18 @@
 - [x] bronjuvannia-vid-mobilizatsii (08.12.2026)
 - [x] obstavyny-pom-yakshennia (08.12.2026)
 - [x] podil-borgiv-podruzhzhya (08.12.2026)
+- [x] pozbavlennya-batkivskyh-prav (08.12.2026)
+- [x] pravo-na-vidmovu-vid-svidchennia (08.12.2026)
+- [x] pravovyj-rezhym-mayna-podruzhzhya (08.12.2026)
+- [x] rozirvannya-dohovoru (08.12.2026)
+- [x] spozhyvchyi-kredyt-zmenshyty-borh (08.12.2026)
+- [x] vidmova-u-pensii (08.12.2026)
 
 ## Черга 1: статті із застарілими нормами (спершу вони)
 
 
 ## Черга 2: не в індексі, але мали покази (за пріоритетом)
 
-- [ ] pozbavlennya-batkivskyh-prav (family, показів 1)
-- [ ] pravo-na-vidmovu-vid-svidchennia (criminal, показів 1)
-- [ ] pravovyj-rezhym-mayna-podruzhzhya (family, показів 1)
-- [ ] rozirvannya-dohovoru (civil, показів 1)
-- [ ] spozhyvchyi-kredyt-zmenshyty-borh (civil, показів 1)
-- [ ] vidmova-u-pensii (social, показів 1)
 - [ ] vyplaty-viyskovym-ubd (military, показів 1)
 - [ ] zahyst-vid-kolektoriv (civil, показів 1)
 - [ ] zavdatok-avans (civil, показів 1)
