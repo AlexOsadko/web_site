@@ -84,6 +84,7 @@
 
 ## Черга 2: не в індексі, але мали покази (за пріоритетом)
 
+- [ ] oskarzhennia-rishennya-dms (admin; на ній 05.12.2026 зупинилася перевірка виправлення в Search Console – брати першою)
 - [ ] vyplaty-viyskovym-ubd (military, показів 1)
 - [ ] zahyst-vid-kolektoriv (civil, показів 1)
 - [ ] zavdatok-avans (civil, показів 1)
