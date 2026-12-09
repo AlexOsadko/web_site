@@ -93,6 +93,19 @@ button.row:active,.row button.main:active{background:var(--grey)}
 .chip.tag{background:var(--grey);color:var(--muted);vertical-align:2px;margin-left:4px}
 .chk{flex:none;width:24px;height:24px;border:2px solid var(--muted);display:grid;place-items:center;color:var(--on-fill)}
 .chk.on{background:var(--fill);border-color:var(--fill)}
+.plan{list-style:none;margin:0 0 12px;padding:0}
+.plan li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan .pk{flex:none;width:76px;padding-top:3px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.plan .pt{flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}
+.plan li.done .pt{color:var(--muted);text-decoration:line-through}
+.plan .px{flex:none;background:none;border:0;color:var(--danger,#e06c5a);font-size:14px;cursor:pointer;padding:4px 6px}
+.pcount{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px;text-transform:none;letter-spacing:0}
+.planadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.planadd input{flex:1;min-width:180px;height:36px;padding:0 10px;background:transparent;border:1px solid var(--line);color:inherit;font:inherit}
+.planadd input:focus{outline:2px solid var(--fill);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{height:34px;padding:0 12px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--fill);color:var(--on-fill)}
 .chk.on::after{content:"";width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-1px)}
 .done b{text-decoration:line-through;color:var(--muted)}
 
@@ -567,7 +580,7 @@ const typeOf=(f,num,desc,court,inv)=>{f=String(f||'').toLowerCase();if(/госп
  return 'oth'};
 function build(o){
  const map=new Map();
- const get=num=>{const k=caseKey(num);if(!map.has(k))map.set(k,{key:k,num:String(num),type:'oth',subj:'',parties:'',client:'',role:'',court:'',judge:'',ev:[],dl:[],tracked:false});return map.get(k)};
+ const get=num=>{const k=caseKey(num);if(!map.has(k))map.set(k,{key:k,num:String(num),type:'oth',subj:'',parties:'',client:'',role:'',court:'',judge:'',ev:[],dl:[],plan:[],tracked:false});return map.get(k)};
  const add=(it,src)=>{if(!it||!it.number)return;const c=get(it.number);
   c.court=c.court||it.court||'';c.judge=c.judge||it.judge||'';c.parties=c.parties||it.involved||'';c.subj=c.subj||it.description||'';
   if(c.type==='oth')c.type=typeOf(it.forma,it.number,it.description,it.court,it.involved);
@@ -581,6 +594,7 @@ function build(o){
  (o.advocate||[]).forEach(it=>add(it,'adv'));(o.clients||[]).forEach(it=>add(it,'cli'));(o.manual||[]).forEach(it=>add(it,'man'));
  (o.tracked||[]).forEach(n=>{get(n).tracked=true});
  (o.deadlines||[]).forEach(x=>{const d=/(\d{2})\.(\d{2})\.(\d{4})/.exec(x.date||'');if(!d||!x.number)return;get(x.number).dl.push({key:x.key,t:x.title||'Строк',due:new Date(+d[3],+d[2]-1,+d[1]),b:x.note||'',done:!!x.done})});
+ Object.entries(o.plans||{}).forEach(([num,arr])=>{const k=caseKey(num);if(map.has(k))map.get(k).plan=(arr||[]).map(x=>({id:x.id,t:x.text||'',kind:x.kind==='doc'?'doc':'act',done:!!x.done}))});
  const list=[...map.values()];
  list.forEach(c=>{c.ev.sort((a,b)=>a.d-b.d||a.tm.localeCompare(b.tm));if(c.type==='oth')c.type=typeOf('',c.num,c.subj,c.court,c.parties);
   if(!c.client){const t=c.parties.split(/[,;]/).filter(x=>!/осадьк/i.test(x)).join(',').replace(/\s+/g,' ').replace(/^[\s,]+|[\s,]+$/g,'').trim();c.client=!t?'Справа № '+c.num:t.length<=90?t:t.slice(0,90).replace(/[\s,;:]+\S*$/,'')+'…'}if(!c.court)c.court='Суд не визначено';if(!c.judge)c.judge='не визначено'});
@@ -722,6 +736,7 @@ function vCase(c){
  ${D.loading?'':'<button class="btn ghost sm" data-a="docs">Оновити з реєстру</button>'}</div></div>
  <div class="k-c"><h2>Процесуальні строки</h2><div class="list">${c.dl.map(d=>dRow({c,d},false)+`<button class="btn danger sm" data-a="dldel" data-v="${esc(d.key)}">Видалити строк «${esc(d.t)}»</button>`).join('')||'<p class="empty">Строків немає.</p>'}</div>
  <button class="btn ghost sm" data-a="sheet" data-v="dl">Розрахувати новий строк</button>
+ ${planBox(c)}
  <h2>Стеження</h2>${c.tracked?`<button class="btn danger sm" data-a="untrack" data-v="${esc(c.num)}">Припинити стеження за номером</button>`:`<button class="btn ghost sm" data-a="track" data-v="${esc(c.num)}">Стежити за цією справою за номером</button>`}
  <p class="empty">Засідання у справах під наглядом за номером бот додає в календар сам.</p></div></div>`;
 }
@@ -861,13 +876,22 @@ function navBar(c,docBack){
  const L=navList(),i=L.findIndex(x=>x.key===c.key);
  return `<div class="navbar"><button data-a="${docBack?'docback':'back'}">‹ ${docBack?'До справи '+esc(c.num):'До списку справ'}</button>${docBack?'':`<button data-a="flip" data-v="-1"${i>0?'':' disabled'}>‹ Попередня</button><button data-a="flip" data-v="1"${i>=0&&i<L.length-1?'':' disabled'}>Наступна ›</button><span>${i>=0?`${i+1} з ${L.length} · `:''}клавіші ← → гортають справи, Esc повертає до списку</span>`}</div>`;
 }
+/* План дій і матеріали до справи: пункти двох видів («дія» і «документ»), позначка виконання, видалення. */
+function planBox(c){
+ const P=c.plan||[],left=P.filter(x=>!x.done).length,kind=S.pkind==='doc'?'doc':'act';
+ const rows=P.slice().sort((a,b)=>a.done-b.done).map(x=>`<li class="${x.done?'done':''}"><button class="chk${x.done?' on':''}" data-a="plandone" data-v="${esc(x.id)}" aria-label="Позначити виконаним"></button><span class="pk">${x.kind==='doc'?'документ':'дія'}</span><span class="pt">${esc(x.t)}</span><button class="px" data-a="plandel" data-v="${esc(x.id)}" aria-label="Видалити пункт" title="Видалити пункт">✕</button></li>`).join('');
+ return `<h2>План дій і матеріали${P.length?` <small class="pcount">залишилось ${left} з ${P.length}</small>`:''}</h2>
+ ${P.length?`<ul class="plan">${rows}</ul>`:'<p class="empty">Запишіть, що треба зробити у справі та які документи чи матеріали підготувати.</p>'}
+ <div class="planadd"><div class="seg"><button class="${kind==='act'?'on':''}" data-a="pkind" data-v="act">Дія</button><button class="${kind==='doc'?'on':''}" data-a="pkind" data-v="doc">Документ</button></div><input id="planin" type="text" maxlength="300" autocomplete="off" placeholder="${kind==='doc'?'Наприклад: розписка, виписка з банку':'Наприклад: подати клопотання про витребування доказів'}"><button class="btn ghost sm" data-a="planadd">Додати</button></div>`;
+}
 function wCase(c){
  const up=c.ev.filter(e=>left(e.d)>=0),D=DOCS[c.key]||{};
  return `${navBar(c,false)}<header class="top"><p class="eyebrow"><span class="num">№ ${esc(c.num)}</span> · ${TYPES[c.type]}${c.role?' · '+esc(c.role):''}${c.tracked?' · стеження за номером':''}</p><h1 title="${esc(c.parties||c.client)}">${esc(sn(c.client))}</h1>${c.subj?`<p class="eyebrow" title="${esc(c.subj)}">${esc(c.subj)}</p>`:''}</header>
  <div class="two"><div class="fill"><dl class="meta"><div><dt>Суд</dt><dd>${esc(c.court)}</dd></div><div><dt>Суддя</dt><dd>${esc(c.judge)}</dd></div>${scanInfo(c)}${c.parties?`<div><dt>Сторони</dt><dd>${esc(c.parties)}</dd></div>`:''}</dl>
  <div class="acts"><button class="btn ghost sm" data-a="copy" data-v="${esc(c.key)}">Скопіювати реквізити</button><button class="btn ghost sm" data-a="sheet" data-v="hear">Додати засідання</button><button class="btn ghost sm" data-a="sheet" data-v="dl">Розрахувати строк</button>${c.tracked?`<button class="btn danger sm" data-a="untrack" data-v="${esc(c.num)}">Не стежити за номером</button>`:`<button class="btn ghost sm" data-a="track" data-v="${esc(c.num)}">Стежити за номером</button>`}</div>
  <h2>Засідання</h2>${up.length?'<div class="wrapcells">'+tbl([['Дата','15%'],['Час','9%'],['Суд','30%'],['Зал','13%'],['Через','13%'],['','20%']],up.map(e=>`<tr><td>${fdS(e.d)}</td><td class="b">${e.tm||'–'}</td>${cell(sc(e.court||c.court))}${cell(rmS(e),'m')}<td class="act">${chip(left(e.d))}</td><td class="act">${gcalBtn(c,e,false)}</td></tr>`))+'</div>':'<p class="empty">Не призначено. Щойно дата з\'явиться на сайті суду, бот її знайде.</p>'}
- <h2>Процесуальні строки</h2>${c.dl.length?tbl([['','8%'],['Останній день','26%'],['Що подаємо','40%'],['Через','16%'],['','10%']],c.dl.map(d=>`<tr class="${d.done?'done':''}"><td class="act"><button class="chk${d.done?' on':''}" data-a="dldone" data-v="${esc(d.key)}" aria-label="Позначити строк виконаним"></button></td><td>${fdS(d.due)}</td><td class="b" title="${esc(d.t+(d.b?' · '+d.b:''))}">${esc(d.t)}</td><td class="act">${d.done?'виконано':chip(left(d.due))}</td><td class="act"><button class="x" data-a="dldel" data-v="${esc(d.key)}" aria-label="Видалити строк" title="Видалити строк">✕</button></td></tr>`)):'<p class="empty">Строків немає.</p>'}</div>
+ <h2>Процесуальні строки</h2>${c.dl.length?tbl([['','8%'],['Останній день','26%'],['Що подаємо','40%'],['Через','16%'],['','10%']],c.dl.map(d=>`<tr class="${d.done?'done':''}"><td class="act"><button class="chk${d.done?' on':''}" data-a="dldone" data-v="${esc(d.key)}" aria-label="Позначити строк виконаним"></button></td><td>${fdS(d.due)}</td><td class="b" title="${esc(d.t+(d.b?' · '+d.b:''))}">${esc(d.t)}</td><td class="act">${d.done?'виконано':chip(left(d.due))}</td><td class="act"><button class="x" data-a="dldel" data-v="${esc(d.key)}" aria-label="Видалити строк" title="Видалити строк">✕</button></td></tr>`)):'<p class="empty">Строків немає.</p>'}
+ ${planBox(c)}</div>
  <div class="stack"><div class="hrow"><h2>Документи суду${D.rows?` (${D.rows.length})`:''}</h2>${D.loading?'<span class="spin"></span>':'<button class="btn ghost sm" data-a="docs">Оновити з реєстру</button>'}</div>
  <div class="fill">${(D.rows||[]).length?tbl([['Дата','17%'],['Документ','20%'],['Суть','41%'],['Суддя','22%']],D.rows.map(d=>{const pend=(d.findings||[]).filter((f,i)=>!(d.applied||[]).includes(i));return `<tr data-a="doc" data-v="${esc(d.id)}">${cell(d.date)}${cell(d.form,'b')}<td title="${esc((d.labels||[]).join(' · '))}">${esc((d.labels||[]).join(' · '))}${pend.length?` <span class="wr">${(d.labels||[]).length?'· ':''}є дані для внесення</span>`:''}${!(d.labels||[]).length&&!pend.length?'<span style="color:var(--muted)">відкрийте, щоб прочитати</span>':''}</td>${cell(sn(d.judge),'m')}</tr>`})):''}
  ${D.loading&&!(D.rows||[]).length?'<p class="empty">Шукаю в реєстрі судових рішень.</p>':''}
@@ -904,6 +928,7 @@ WIDE.addEventListener('change',()=>render());
 function openCase(k){S.cid=k;S.doc=null;if(WIDE.matches)S.tab='cases';delete SCROLL[(WIDE.matches?'w':'m')+'cases|'+k+'|null'];render();const x=byKey(k);if(x)loadDocs(x,false)}
 function flip(step){const L=navList(),i=L.findIndex(x=>x.key===S.cid),n=L[i+step];if(i>=0&&n)openCase(n.key)}
 document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&(e.target||{}).id==='planin'){e.preventDefault();const b=document.querySelector('[data-a="planadd"]');if(b)b.click();return}
  if(e.key==='Escape'&&S.sheet){S.sheet=null;S.preset=null;render();return}
  if(!WIDE.matches||S.sheet||!S.cid||/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||''))return;
  if(e.key==='Escape'){if(S.doc)S.doc=null;else S.cid=null;render()}
@@ -943,6 +968,11 @@ document.addEventListener('click',async e=>{
  else if(a==='unname'){await act('names',{remove:v},'Клієнта прибрано');return}
  else if(a==='dldone'){const d=C.flatMap(x=>x.dl).find(x=>x.key===v);if(d)await act('deadline',{done:v,value:!d.done});return}
  else if(a==='dldel'){await act('deadline',{remove:v},'Строк видалено. Подію в календарі приберіть вручну.');return}
+ else if(a==='pkind'){const i=document.getElementById('planin');S.pdraft=i?i.value:'';S.pkind=v;render();const n=document.getElementById('planin');if(n){n.value=S.pdraft||'';n.focus()}return}
+ else if(a==='planadd'){const i=document.getElementById('planin'),t=i?i.value.trim():'';if(!c)return;if(t.length<2){toast('Напишіть, що треба зробити або підготувати.');if(i)i.focus();return}
+  if(await act('plan',{number:c.num,add:{text:t,kind:S.pkind==='doc'?'doc':'act'}})){const n=document.getElementById('planin');if(n)n.focus()}return}
+ else if(a==='plandone'){const x=c&&(c.plan||[]).find(y=>y.id===v);if(x)await act('plan',{number:c.num,done:v,value:!x.done});return}
+ else if(a==='plandel'){if(c)await act('plan',{number:c.num,remove:v},'Пункт видалено');return}
  else if(a==='gcal'){const ev=c&&c.ev[+v];if(ev){try{await api('gcal',{item:ev.raw});S.gcal[gid(ev.raw.number,ev.raw.date)]='queued';toast('Засідання поставлено в чергу календаря');render();setTimeout(()=>load(true),60000);setTimeout(()=>load(true),150000)}catch(err){toast(err.message)}}return}
  else if(a==='apply'){
   const row=((DOCS[c.key]||{}).rows||[]).find(d=>d.id===S.doc)||{},X=DOC[S.doc]||{},f=(X.findings||row.findings||[])[+v];if(!f)return;
