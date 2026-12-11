@@ -487,6 +487,9 @@ body,.side,.field,.card,.box{transition:background-color .2s ease,border-color .
 .strip > i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ok)}
 .strip.bad > i{background:var(--crit)}
 .strip b{color:var(--head);font-weight:600}
+.run{color:var(--ok)!important;animation:runp 1.6s ease-in-out infinite}
+@keyframes runp{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.run{animation:none}}
 .strip .btn{margin:0 0 0 auto}
 .folds{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .fold{background:var(--grey);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .15s ease}
@@ -600,13 +603,16 @@ function build(o){
   if(!c.client){const t=c.parties.split(/[,;]/).filter(x=>!/осадьк/i.test(x)).join(',').replace(/\s+/g,' ').replace(/^[\s,]+|[\s,]+$/g,'').trim();c.client=!t?'Справа № '+c.num:t.length<=90?t:t.slice(0,90).replace(/[\s,;:]+\S*$/,'')+'…'}if(!c.court)c.court='Суд не визначено';if(!c.judge)c.judge='не визначено'});
  list.sort((a,b)=>((a.ev[0]||{}).d||9e15)-((b.ev[0]||{}).d||9e15));
  C=list;W=o.names||[];TR=o.tracked||[];NC=o.newCases||[];S.updated=o.updated||'';S.calendar=!!o.calendar;
- S.scan=o.scan||null;S.groups=o.groups||{};S.lastScan=o.lastScan||{};S.log=o.log||[];S.gcal=o.gcal||{};
+ S.scan=o.scan||null;S.running=o.running||0;S.groups=o.groups||{};S.lastScan=o.lastScan||{};S.log=o.log||[];S.gcal=o.gcal||{};
 }
 async function load(quiet){
  if(!quiet){S.busy=true;render()}
- try{build(await api('state'));S.err='';S.ready=true}catch(e){S.err=e.message}
- S.busy=false;render();
+ try{build(await api('state'));S.err='';S.ready=true;S.loadedAt=Math.floor(Date.now()/1000)}catch(e){S.err=e.message}
+ S.busy=false;render();poll();
 }
+let pollT=0;
+function poll(){clearTimeout(pollT);if(S.running)pollT=setTimeout(()=>load(true),60000)}
+const runNow=()=>S.running?`Прогін триває з ${fts(S.running).slice(6)}, зазвичай 15–20 хв`:'';
 async function act(path,body,okMsg){
  try{await api(path,body);if(okMsg)toast(okMsg);await load(true);return true}catch(e){toast(e.message);return false}
 }
@@ -803,7 +809,7 @@ function vMon(){
  const bOwn=`<div>${own.map(n=>`<div class="grow"><span class="main"><b>${esc(n)}</b></span><small>${S.lastScan[n]?'перевірено '+fts(S.lastScan[n]):'час перевірки ще не записано'}</small></div>`).join('')||'<p class="empty">Поки порожньо.</p>'}</div>
  <p class="empty">Суди, де є ваші засідання або справа на стеженні за номером. Перевіряються щоразу, навіть якщо їхню групу вимкнено.</p>`;
  return `<header class="top"><p class="eyebrow">Кого й де шукає бот</p><h1>Моніторинг</h1></header>
- <div class="strip${S.err?' bad':''}"><i></i>${S.err?`<span>${esc(S.err)}</span>`:s?`<b>Останній прогін ${fts(s.ts)}</b><span>перевірено ${s.ok} із ${s.planned} судів${s.failed?`, не відповіли ${s.failed}`:''}</span>${!s.full&&s.rotation?`<span>коло ${s.cursor} із ${s.rotation}</span>`:''}<span>наступний ${fts(etaRuns(1)/1000)}</span>`:'<span>Лічильники зʼявляться після першого прогону.</span>'}<button class="btn sm" data-a="scan">Запустити прогін</button></div>
+ <div class="strip${S.err?' bad':''}"><i></i>${S.err?`<span>${esc(S.err)}</span>`:s?`${S.running?`<b class="run">${runNow()}</b>`:''}`+`<b>Останній прогін ${fts(s.ts)}</b><span>перевірено ${s.ok} із ${s.planned} судів${s.failed?`, не відповіли ${s.failed}`:''}</span>${!s.full&&s.rotation?`<span>коло ${s.cursor} із ${s.rotation}</span>`:''}<span>наступний ${fts(etaRuns(1)/1000)}</span>`:'<span>Лічильники зʼявляться після першого прогону.</span>'}<button class="btn sm" data-a="scan"${S.running?' disabled':''}>${S.running?'Прогін триває…':'Запустити прогін'}</button></div>
  <div class="folds">
  ${fold('log','Журнал прогонів',L.length?`сьогодні: ${today} · останній ${fts(L[0].ts)}${SRC[L[0].src]?', '+SRC[L[0].src]:''}`:'ще порожній',bLog)}
  ${fold('groups','Групи судів',`<span class="ty" style="--tc:var(--ok)">щоразу: ${cntM('always')}</span><span class="ty" style="--tc:var(--acc)">по черзі: ${cntM('rotate')}</span><span class="ty">вимкнено: ${cntM('off')}</span>`,bGroups)}
@@ -915,7 +921,7 @@ function render(){
   const v=c?(S.doc?vDoc(c,S.doc):wCase(c)):WVIEWS[tab]();
   app.innerHTML=`<aside class="side"><div class="brand"><b>Мої судові справи</b><small>Адвокат Осадько О.О.</small></div>
    <nav>${TABS.map(([k,t])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${t}</span>${badge[k]?`<em>${badge[k]}</em>`:''}</button>`).join('')}</nav>
-   <div class="sidefoot"><small>${S.err?esc(S.err):'Бот оновив перелік '+esc(S.updated||'(час невідомий)')+(S.scan?'<br>'+esc(scanShort())+(cycleShort()?'<br>'+esc(cycleShort()):''):'')}</small><button data-a="reload"${S.busy?' disabled':''}>Оновити дані</button><button data-a="scan">Запустити прогін</button><button data-a="theme">${theme.eff()==='dark'?'Денна тема':'Нічна тема'}</button><button data-a="logout">Вийти</button></div></aside>
+   <div class="sidefoot"><small>${S.err?esc(S.err):'Бот оновив перелік '+esc(S.updated||'(час невідомий)')+(S.running?'<br><b class="run">'+esc(runNow())+'</b>':'')+(S.scan?'<br>'+esc(scanShort())+(cycleShort()?'<br>'+esc(cycleShort()):''):'')+(S.loadedAt?'<br>Дані оновлено '+fts(S.loadedAt):'')}</small><button data-a="reload"${S.busy?' disabled':''}>Оновити дані</button><button data-a="scan"${S.running?' disabled':''}>${S.running?'Прогін триває…':'Запустити прогін'}</button><button data-a="theme">${theme.eff()==='dark'?'Денна тема':'Нічна тема'}</button><button data-a="logout">Вийти</button></div></aside>
    <div class="mainarea"><section class="scr pane${tab==='mon'||(c&&S.doc)?' free':''}">${v}</section></div>${sheet()}`;
  }else{
   const v=c?(S.doc?vDoc(c,S.doc):vCase(c)):VIEWS[S.tab]();
@@ -961,7 +967,7 @@ document.addEventListener('click',async e=>{
  else if(a==='calall')S.calD=null;
  else if(a==='reload'){load(false);return}
  else if(a==='logout'){api('logout',{}).catch(()=>{});logout();return}
- else if(a==='scan'){try{await api('scan',{});toast('Прогін запущено. Результат буде за кілька хвилин.')}catch(err){toast(err.message)}return}
+ else if(a==='scan'){try{await api('scan',{});toast('Прогін запущено. Результат буде за 15–20 хвилин.');await load(true)}catch(err){toast(err.message)}return}
  else if(a==='track'){await act('track',{add:v},'Справу поставлено на стеження');return}
  else if(a==='untrack'){await act('track',{remove:v},'Стеження припинено');return}
  else if(a==='ncdone'){await act('newcase',{dismiss:v});return}
