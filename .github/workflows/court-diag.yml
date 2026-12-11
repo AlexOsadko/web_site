@@ -15,6 +15,22 @@ on:
         description: "Прізвище для пошуку"
         type: string
         default: "Осадько"
+      clients:
+        description: "Звірити зі списком клієнтів бота (у лог лише ініціали)"
+        type: boolean
+        default: false
+      number:
+        description: "Номер справи для перевірки (у лог лише формат і лічильники)"
+        type: string
+        default: ""
+      edrsr:
+        description: "Проба пошуку в ЄДРСР (запит); якщо задано — лише вона"
+        type: string
+        default: ""
+      probe:
+        description: "Пробник адрес списку засідань (через пробіл); якщо задано — лише він"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -27,11 +43,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Пробник адрес
+        if: ${{ github.event.inputs.probe != '' }}
+        env:
+          PROBE_URLS: ${{ github.event.inputs.probe }}
+        run: python3 tools/court_probe.py
+      - name: Проба ЄДРСР
+        if: ${{ github.event.inputs.edrsr != '' && github.event.inputs.probe == '' }}
+        env:
+          Q: ${{ github.event.inputs.edrsr }}
+        run: python3 tools/edrsr.py "$Q"
       - name: Діагностика
+        if: ${{ github.event.inputs.edrsr == '' && github.event.inputs.probe == '' }}
         env:
           DIAG_CODE: ${{ github.event.inputs.code }}
           DIAG_DATE: ${{ github.event.inputs.date }}
           DIAG_SURNAME: ${{ github.event.inputs.surname }}
+          DIAG_NUMBER: ${{ github.event.inputs.number }}
+          DIAG_CLIENTS: ${{ github.event.inputs.clients }}
+          COURT_WATCH: ${{ secrets.COURT_WATCH }}
+          BOT_WORKER_URL: ${{ secrets.BOT_WORKER_URL }}
+          BOT_WORKER_SECRET: ${{ secrets.BOT_WORKER_SECRET }}
           COURT_FETCH_TIMEOUT: "12"
           COURT_FETCH_TRIES: "3"
         run: python3 tools/court_diag.py

@@ -522,6 +522,16 @@ def fetch_court(csz_url):
     })
     with opener.open(r1, timeout=FETCH_TIMEOUT) as resp:
         resp.read()
+        final = resp.geturl() or csz_url
+    # Господарські суди court.gov.ua переадресовує на інший домен
+    # (*.arbitr.gov.ua): cookie сесії туди не переносяться, і POST на
+    # court.gov.ua/new.php дає 403. Тоді запит іде на кінцевий домен.
+    fhost = urllib.parse.urlsplit(final).netloc
+    if fhost and fhost != parts.netloc and not fhost.endswith("court.gov.ua"):
+        fp = urllib.parse.urlsplit(final)
+        origin = f"{fp.scheme}://{fp.netloc}"
+        new_php = origin + "/new.php"
+        csz_url = final
     # Крок 2 — POST /new.php з тим самим cookie й Referer
     body = urllib.parse.urlencode({"q_court_id": crt}).encode()
     r2 = urllib.request.Request(new_php, data=body, headers={
