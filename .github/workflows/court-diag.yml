@@ -27,6 +27,10 @@ on:
         description: "Проба пошуку в ЄДРСР (запит); якщо задано — лише вона"
         type: string
         default: ""
+      probe:
+        description: "Пробник адрес списку засідань (через пробіл); якщо задано — лише він"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -39,13 +43,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Пробник адрес
+        if: ${{ github.event.inputs.probe != '' }}
+        env:
+          PROBE_URLS: ${{ github.event.inputs.probe }}
+        run: python3 tools/court_probe.py
       - name: Проба ЄДРСР
-        if: ${{ github.event.inputs.edrsr != '' }}
+        if: ${{ github.event.inputs.edrsr != '' && github.event.inputs.probe == '' }}
         env:
           Q: ${{ github.event.inputs.edrsr }}
         run: python3 tools/edrsr.py "$Q"
       - name: Діагностика
-        if: ${{ github.event.inputs.edrsr == '' }}
+        if: ${{ github.event.inputs.edrsr == '' && github.event.inputs.probe == '' }}
         env:
           DIAG_CODE: ${{ github.event.inputs.code }}
           DIAG_DATE: ${{ github.event.inputs.date }}
