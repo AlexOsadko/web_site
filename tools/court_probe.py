@@ -80,5 +80,13 @@ def probe(url):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import court_watch_bot as bot
     for u in os.environ.get("PROBE_URLS", "").split():
-        probe(u)
+        if os.environ.get("PROBE_RAW", "") == "1":
+            probe(u)
+        try:
+            print(f"бот · {u} · записів: {len(bot.fetch_court(u))}")
+        except Exception as e:
+            print(f"бот · {u} · ПОМИЛКА: {_err(e)}")
