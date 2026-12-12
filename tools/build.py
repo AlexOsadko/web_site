@@ -2432,7 +2432,8 @@ def render_about(n_articles=0):
     main = (
         '<main id="main" class="article-page ab2">\n'
         '  <nav class="crumbs" aria-label="Хлібні крихти"><a href="../">Головна</a><span>/</span><span class="cur">Про адвоката</span></nav>\n'
-        '  <h1>Адвокат Олександр Осадько</h1>\n'
+        '  <style>.ab2 h1 .ab2-role{display:block;font-size:.36em;line-height:1.2;letter-spacing:.08em;color:var(--e-muted);margin-bottom:.35em}</style>\n'
+        '  <h1><span class="ab2-role">Адвокат </span>Олександр Осадько</h1>\n'
         '  <div class="ab2-intro">\n'
         '    <img src="../assets/photo.jpg" alt="Адвокат Олександр Осадько" width="168" height="168" decoding="async">\n'
         '    <div>\n'
