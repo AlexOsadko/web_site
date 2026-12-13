@@ -2251,7 +2251,8 @@ def render_contacts():
         "address": {"@type": "PostalAddress", "streetAddress": "просп. Повітряних Сил, 20/1, оф. 2",
                     "addressLocality": "Київ", "postalCode": "03049", "addressCountry": "UA"},
         "openingHours": "Mo-Fr 09:00-18:00", "areaServed": [{"@type": "AdministrativeArea", "name": "Соломʼянський район, Київ"}, {"@type": "City", "name": "Київ"}, {"@type": "Country", "name": "Україна"}],
-        **({"sameAs": [AUTHOR["erau_url"]]} if AUTHOR["erau_url"] else {}),
+        "hasMap": "https://www.google.com/maps?cid=13536866130493159845",
+        "sameAs": ["https://www.google.com/maps?cid=13536866130493159845"] + ([AUTHOR["erau_url"]] if AUTHOR["erau_url"] else []),
     }, ensure_ascii=False)
     map_src = re.search(r'<iframe[^>]*src="([^"]+)"', CONTACT_LINES).group(1)
     main = (
