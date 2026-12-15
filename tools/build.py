@@ -1055,7 +1055,8 @@ def render_article(a, allmeta, seealso_map=None):
 # Дублі-транслітерації (напр. zmina-tsilovoho-/zmina-cilovoho-) шкодять SEO:
 # Google бачить дві сторінки, що конкурують за той самий запит. Дубль позначається
 # у своєму JSON полем "redirect_to": "<slug-канонічної>", і білдер рендерить на його
-# місці сторінку-редирект: rel=canonical + noindex + миттєвий meta refresh + JS на
+# місці сторінку-редирект: rel=canonical + миттєвий meta refresh + JS на (без noindex –
+# інакше GSC показує «Виключено тегом noindex» як помилку; Google сам трактує refresh=0 як переспрямування)
 # канонічну. Це еквівалент 301 для статики GitHub Pages – старі URL і зовнішні
 # посилання не ламаються, а вся вага консолідується на одній сторінці.
 REDIRECT_PAGE = """<!DOCTYPE html>
@@ -1065,7 +1066,6 @@ REDIRECT_PAGE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <link rel="canonical" href="{target_abs}">
-  <meta name="robots" content="noindex, follow">
   <meta http-equiv="refresh" content="0; url={target_rel}">
   <script>location.replace("{target_rel}");</script>
   <style>body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:32rem;margin:20vh auto;padding:0 1.25rem;text-align:center;color:#1a1a1a;line-height:1.6}a{color:#0a58ca}</style>
