@@ -179,3 +179,39 @@
 - [ ] zatoplennia-kvartyry ()
 - [ ] zayava-pro-zlochyn ()
 - [ ] znyklyi-bezvisty ()
+
+## Черга 4 – старі статті, які вже мають покази в Google (звіт GSC 15.12.2026)
+
+Пріоритетні: робити перед «Чергою 3». У дужках – покази за 3 місяці і середня позиція.
+
+- [ ] `samopredstavnytstvo-v-sudi` (75 / 89.19)
+- [ ] `vidpovidalnist-za-porushennia-pravyl-tehniky-bezpeky` (41 / 8.07)
+- [ ] `rozirvannya-shlyubu` (38 / 67.92)
+- [ ] `vidpustka-viyskovosluzhbovtsya` (36 / 10.44)
+- [ ] `vidshkoduvannia-za-neyakisnyj-remont` (35 / 7.83)
+- [ ] `zminy-do-kolektyvnoho-dogovoru` (32 / 6.66)
+- [ ] `komisiya-trudovi-spory` (27 / 6.89)
+- [ ] `ieoselia-pilhova-ipoteka` (26 / 44.23)
+- [ ] `pershyi-dopyt` (22 / 89.82)
+- [ ] `vidstuplennia-prava-vymohy` (21 / 64.81)
+- [ ] `emfitevzys-superfitsii` (21 / 8)
+- [ ] `zahyst-avtorskyh-prav` (20 / 79.9)
+- [ ] `onlain-pokupka-povernennia` (19 / 11.47)
+- [ ] `vidnovlennya-na-viyskovii-sluzhbi` (16 / 9.19)
+- [ ] `harantiynyi-remont-tovaru` (15 / 7.93)
+- [ ] `dohovir-faktorynhu` (12 / 56.33)
+- [ ] `korporatyvnyi-dohovir` (11 / 71.64)
+- [ ] `zmina-sposobu-vykonannia-rishennya` (10 / 18.4)
+- [ ] `pravovyj-rezhym-dachi` (10 / 6.7)
+- [ ] `dopyt-svidka-prava` (9 / 12.67)
+- [ ] `dohovir-doruchennia` (9 / 6.11)
+- [ ] `vidpovidalnist-za-porushennia-pravyl-pozhezhnoi-bezpeky` (8 / 11)
+- [ ] `trudovyi-dohovir-strokovyi` (7 / 14.57)
+- [ ] `zastava-zapobizhnyi-zahid` (6 / 17.83)
+- [ ] `rozmytnennia-avto` (6 / 8.33)
+- [ ] `nadurochna-robota-oplata` (6 / 7.83)
+- [ ] `zminy-do-korporatyvnoho-dogovoru` (5 / 2.6)
+
+## Примітка про КУпАП (15.12.2026)
+
+На zakon.rada.gov.ua ідентифікатор `80731-10` – архівна редакція до 07.05.2017. Чинний текст – `8073-10`. Через це у статті про торговельні марки 15.12 був застарілий штраф за ст. 51-2 (виправлено: 50–300 НМДГ). Ст. 130 чинна: 1 000 / 2 000 / 3 000 НМДГ; ч. 2 – або арешт 10 діб; ч. 3 – конфіскація ТЗ або арешт 15 діб; строк – ч. 6 ст. 38 (1 рік).
