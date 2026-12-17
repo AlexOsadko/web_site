@@ -109,7 +109,7 @@
 
 ## Черга 2: не в індексі, але мали покази (за пріоритетом)
 
-- [ ] dohovir-zberihannia (business, показів 7)
+- [x] dohovir-zberihannia (17.12.2026, партія 14)
 - [ ] okrema-uhvala-sudu (process, показів 7)
 - [ ] oskarzhennia-publichnyh-zakupivel (admin, показів 7)
 - [ ] stvorennia-osbb (realty, показів 7)
@@ -212,12 +212,12 @@
 - [x] zmina-sposobu-vykonannia-rishennya (16.12.2026, партія 13)
 - [ ] `pravovyj-rezhym-dachi` (10 / 6.7)
 - [x] dohovir-doruchennia (16.12.2026, партія 13)
-- [ ] `vidpovidalnist-za-porushennia-pravyl-pozhezhnoi-bezpeky` (8 / 11)
-- [ ] `trudovyi-dohovir-strokovyi` (7 / 14.57)
-- [ ] `zastava-zapobizhnyi-zahid` (6 / 17.83)
+- [x] vidpovidalnist-za-porushennia-pravyl-pozhezhnoi-bezpeky (17.12.2026, партія 14)
+- [x] trudovyi-dohovir-strokovyi (17.12.2026, партія 14)
+- [x] zastava-zapobizhnyi-zahid (17.12.2026, партія 14)
 - [ ] `rozmytnennia-avto` (6 / 8.33)
-- [ ] `nadurochna-robota-oplata` (6 / 7.83)
-- [ ] `zminy-do-korporatyvnoho-dogovoru` (5 / 2.6)
+- [x] nadurochna-robota-oplata (17.12.2026, партія 14)
+- [x] zminy-do-korporatyvnoho-dogovoru (17.12.2026, партія 14)
 
 ## Примітка про КУпАП (15.12.2026)
 
