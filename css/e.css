@@ -791,3 +791,13 @@ body.hm .cookie-banner p, body.hm .cookie-banner a, body.hm .e-sit em, body.hm s
 .lp-facts b { font-family: var(--e-head-font); font-weight: 500; font-size: 18px; text-transform: uppercase; letter-spacing: .02em; color: var(--e-ink); }
 .lp-facts span { color: var(--e-text); }
 @media (max-width: 640px) { .lp-facts li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Футер: щільніші списки. На телефоні посилання лишаються заввишки 44px (зона дотику), зайвий проміжок між ними прибрано */
+body.hm .hm-ft ul { gap: 0; }
+body.hm .hm-ft h4 { margin-bottom: 10px; }
+body.hm .hm-ft li.hm-fi { padding: 6px 0; }
+@media (min-width: 900px) {
+  body.hm .hm-ft a { padding: 5px 0; }
+  body.hm .hm-ft a.hm-ftel { padding: 2px 0 10px; }
+  body.hm .hm-ft li.hm-fi { padding: 5px 0; }
+}
