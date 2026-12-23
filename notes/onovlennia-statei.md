@@ -182,9 +182,9 @@
 - [x] zabezpechennya-pozovu (23.12.2026, партія 22)
 - [ ] zahyst-personalnyh-danyh ()
 - [x] zahyst-reputatsiyi (23.12.2026, партія 22)
-- [ ] zahyst-shahraystvo ()
+- [x] zahyst-shahraystvo (23.12.2026, партія 23)
 - [x] zapobizhnyi-zahid (23.12.2026, партія 22)
-- [ ] zatoplennia-kvartyry ()
+- [x] zatoplennia-kvartyry (23.12.2026, партія 23)
 - [x] zayava-pro-zlochyn (23.12.2026, партія 22)
 - [ ] znyklyi-bezvisty ()
 
@@ -227,11 +227,11 @@
 
 Робити після черг 4, 2, 3.
 
-- [ ] `administratyvnyi-pozov` (admin)
+- [x] administratyvnyi-pozov (23.12.2026, партія 23)
 - [ ] `dovidka-pro-nesudymist` (admin)
 - [ ] `hromadyanstvo-nabuttia` (admin)
 - [ ] `oskarzhennia-normatyvnoho-akta` (admin)
-- [ ] `oskarzhennia-postanovy-pro-adminpravoporushennia` (admin)
+- [x] oskarzhennia-postanovy-pro-adminpravoporushennia (23.12.2026, партія 23)
 - [ ] `posvidka-na-prozhyvannia` (admin)
 - [ ] `reyestratsiya-mistsya-prozhyvannia` (admin)
 - [ ] `vidmova-u-dostupi-do-publichnoi-informatsii` (admin)
@@ -253,7 +253,7 @@
 - [ ] `zminy-do-statutu-tov` (business)
 - [ ] `bezvisno-vidsutnii` (civil)
 - [ ] `dohovir-orendy-kvartyry` (civil)
-- [ ] `dovirenist` (civil)
+- [x] dovirenist (23.12.2026, партія 23)
 - [ ] `dzherelo-pidvyshchenoi-nebezpeky` (civil)
 - [ ] `kolektory-shcho-robyty` (civil)
 - [ ] `perevedennia-borhu` (civil)
@@ -276,7 +276,7 @@
 - [ ] `vidumerla-spadschyna` (civil)
 - [ ] `vstanovlennia-nedijsnosti-zapovitu` (civil)
 - [ ] `vykonavchyi-napys-notariusa` (civil)
-- [ ] `vytrebuvannia-maina` (civil)
+- [x] vytrebuvannia-maina (23.12.2026, партія 23)
 - [ ] `vyznannia-pravochynu-nedijsnym` (civil)
 - [ ] `zmina-imeni` (civil)
 - [ ] `nedopustymi-dokazy` (criminal)
