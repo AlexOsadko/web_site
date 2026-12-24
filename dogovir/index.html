@@ -2157,7 +2157,8 @@ function signRowsTogether(xml){
     let tbl=xml.slice(ts,end);
     /* Заключний пункт («Ця Додаткова угода є невід’ємною частиною…») у шаблоні стоїть першим рядком
        таблиці підписів. Виносимо його звичайним абзацом перед таблицею (з «не відривати від наступного»)
-       і прибираємо зайві порожні рядки – блок підписів стає нижчим і частіше вміщується на ту саму сторінку. */
+       і прибираємо зайві порожні рядки – блок підписів стає нижчим і частіше вміщується на ту саму сторінку.
+       Застосовується тільки з КЕП (див. умову нижче). */
     const pHasText=p=>/<w:t(?:\s[^>]*)?>[^<]*\S[^<]*<\/w:t>/.test(p);
     const pKeep=p=>{
       if(p.indexOf("<w:keepNext/>")>=0) return p;
@@ -2165,7 +2166,9 @@ function signRowsTogether(xml){
       return p.replace(/^(<w:p(?:\s[^>]*)?>)/,"$1<w:pPr><w:keepNext/></w:pPr>");
     };
     let pre="";
-    {
+    /* Лише для документів, що підписуються КЕП: місце для підпису від руки там не потрібне.
+       У паперовому варіанті блок підписів лишається як у шаблоні – з проміжками. */
+    if(tbl.indexOf(KEP_MARK)>=0){
       const rows0=tbl.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[];
       const r0=rows0[0]||"";
       if(rows0.length>=3 && r0.indexOf(KEY)<0 && (r0.match(/<w:tc[ >]/g)||[]).length===1){
@@ -4347,7 +4350,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-24.1";
+const GEN_VERSION="2026-12-24.2";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
