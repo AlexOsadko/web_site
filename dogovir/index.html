@@ -891,6 +891,7 @@ input[readonly]{background:#f1f3f7;color:var(--ink-2)}
           <label class="reg-sort">Сортування
             <select id="reg_sort" aria-label="Сортування реєстру">
               <option value="">як додано</option>
+              <option value="changed">за останніми змінами (нові спершу)</option>
               <option value="name">за ПІБ (А → Я)</option>
               <option value="date_new">за датою укладення (нові спершу)</option>
               <option value="date_old">за датою укладення (старі спершу)</option>
@@ -3424,7 +3425,7 @@ function saveRegistry(){
   }catch(err){
     // ймовірно переповнено сховище — зберігаємо без знімків форми (компактніше)
     try{
-      localStorage.setItem(REG_LS_KEY, JSON.stringify(registry.map(e=>({row:e.row, snap:null}))));
+      localStorage.setItem(REG_LS_KEY, JSON.stringify(registry.map(e=>({row:e.row, snap:null, ts:e.ts||0}))));
       toast("Реєстр збережено, але без даних для повторного формування (замало місця у браузері). Раджу експортувати .xlsx.", true);
     }catch(e2){
       toast("Не вдалося зберегти реєстр у браузері (переповнено). Експортуйте .xlsx, щоб не втратити записи.", true);
@@ -3521,7 +3522,8 @@ function addRegistryRow(){
   };
   /* той самий договір (і та сама додаткова угода) — оновлюємо запис, а не додаємо новий */
   const k=regUpsertKey(row), i=registry.findIndex(e=>e && e.row && regUpsertKey(e.row)===k);
-  if(i>=0) registry[i]={row, snap:snapshot()}; else registry.push({row, snap:snapshot()});
+  /* ts – час останньої зміни запису: за ним працює сортування «за останніми змінами» */
+  if(i>=0) registry[i]={row, snap:snapshot(), ts:Date.now()}; else registry.push({row, snap:snapshot(), ts:Date.now()});
   renderRegistry();
 }
 
@@ -3557,6 +3559,11 @@ function renderRegistry(){
   if(sortMode==="name"){
     const nm=ids=>String(registry[ids[0]].row["Клієнт"]||"").trim();
     groupList.sort((a,b)=>nm(a).localeCompare(nm(b),"uk",{sensitivity:"base"}));
+  } else if(sortMode==="changed"){
+    /* договір, у якому щойно сформовано чи оновлено документ, – угорі. Старі записи без позначки часу
+       йдуть після них у порядку, зворотному до додавання (пізніші спершу). */
+    const key=ids=>[Math.max(...ids.map(i=>registry[i].ts||0)), Math.max(...ids)];
+    groupList.sort((a,b)=>{ const x=key(a), y=key(b); return (y[0]-x[0]) || (y[1]-x[1]); });
   } else if(sortMode==="date_new"||sortMode==="date_old"){
     const dt=ids=>regDateTs(registry[ids[0]].row["Дата укладення"]);
     const dir=sortMode==="date_new"?-1:1;
@@ -4350,7 +4357,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-24.2";
+const GEN_VERSION="2026-12-24.3";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
