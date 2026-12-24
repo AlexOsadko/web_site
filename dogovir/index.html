@@ -2155,6 +2155,34 @@ function signRowsTogether(xml){
     while((m=re.exec(xml))!==null){ depth+=(m[0]==="<w:tbl>")?1:-1; if(depth===0){ end=m.index+8; break; } }
     if(end<0){ from=k+KEY.length; continue; }
     let tbl=xml.slice(ts,end);
+    /* Заключний пункт («Ця Додаткова угода є невід’ємною частиною…») у шаблоні стоїть першим рядком
+       таблиці підписів. Виносимо його звичайним абзацом перед таблицею (з «не відривати від наступного»)
+       і прибираємо зайві порожні рядки – блок підписів стає нижчим і частіше вміщується на ту саму сторінку. */
+    const pHasText=p=>/<w:t(?:\s[^>]*)?>[^<]*\S[^<]*<\/w:t>/.test(p);
+    const pKeep=p=>{
+      if(p.indexOf("<w:keepNext/>")>=0) return p;
+      if(p.indexOf("<w:pPr>")>=0) return p.replace("<w:pPr>","<w:pPr><w:keepNext/>");
+      return p.replace(/^(<w:p(?:\s[^>]*)?>)/,"$1<w:pPr><w:keepNext/></w:pPr>");
+    };
+    let pre="";
+    {
+      const rows0=tbl.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[];
+      const r0=rows0[0]||"";
+      if(rows0.length>=3 && r0.indexOf(KEY)<0 && (r0.match(/<w:tc[ >]/g)||[]).length===1){
+        const ps=(r0.match(/<w:p[ >][\s\S]*?<\/w:p>/g)||[]).filter(pHasText);
+        if(ps.length){ pre=ps.map(pKeep).join(""); tbl=tbl.replace(r0,""); }
+      }
+      /* у клітинці із заголовком «РЕКВІЗИТИ ТА ПІДПИСИ» лишаємо щонайбільше один порожній абзац наприкінці */
+      const rk=(tbl.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[]).find(r=>r.indexOf(KEY)>=0);
+      if(rk){
+        const ps=rk.match(/<w:p[ >][\s\S]*?<\/w:p>/g)||[];
+        const n=ps.length;
+        if(n>=3 && !pHasText(ps[n-1]) && !pHasText(ps[n-2])){
+          const at=rk.lastIndexOf(ps[n-1]);
+          tbl=tbl.replace(rk, rk.slice(0,at)+rk.slice(at+ps[n-1].length));
+        }
+      }
+    }
     const rows=tbl.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[];
     const lastRow=rows[rows.length-1]||"";
     const cut=lastRow ? tbl.lastIndexOf(lastRow) : tbl.length;
@@ -2164,8 +2192,8 @@ function signRowsTogether(xml){
     const noSplit=t=>t.replace(/(<w:tr(?:\s[^>]*)?>)(?!<w:trPr>)/g,"$1<w:trPr><w:cantSplit/></w:trPr>")
                       .replace(/<w:trPr>((?:(?!<\/w:trPr>|<w:cantSplit\/>)[\s\S])*)<\/w:trPr>/g,"<w:trPr>$1<w:cantSplit/></w:trPr>");
     tbl=noSplit(headPart)+noSplit(tailPart);
-    xml=xml.slice(0,ts)+tbl+xml.slice(end);
-    from=ts+tbl.length;
+    xml=xml.slice(0,ts)+pre+tbl+xml.slice(end);
+    from=ts+pre.length+tbl.length;
   }
   return xml;
 }
@@ -4319,7 +4347,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 <script>
 /* Версія генератора: при кожній зміні шаблонів/логіки оновлюється тут і в dogovir/version.json.
    Якщо сторінку відкрито зі старого кешу — показуємо червону плашку «Оновити сторінку». */
-const GEN_VERSION="2026-12-07.2";
+const GEN_VERSION="2026-12-24.1";
 (function(){
   const sub=document.querySelector("header.top .sub");
   if(sub){ const s=document.createElement("div"); s.className="sub"; s.style.opacity=".65"; s.textContent="Версія генератора: "+GEN_VERSION; sub.after(s); }
