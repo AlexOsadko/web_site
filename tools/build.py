@@ -18,6 +18,7 @@
 Використання:
     python3 tools/build.py
 """
+import hashlib
 import os, re, json, glob, html, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -2230,7 +2231,18 @@ def render_services_index(landings):
         '    <p class="section-sub" style="margin-top:28px">Не знайшли свою ситуацію? '
         'Дивіться <a href="../articles/">статті за темами</a> або '
         '<a href="../kontakty/">напишіть мені</a> – розберемо ваш випадок.</p>\n'
+        '    <h2 class="e-disp e-sit-h">Як я працюю</h2>\n'
+        '    <p class="section-sub">Веду справи особисто – без передачі помічникам чи іншим юристам. '
+        'Перша консультація безкоштовна: до 30 хвилин телефоном, у месенджері чи відеозвʼязком. '
+        'Скажу, чи є перспектива, які документи потрібні та скільки коштуватиме робота.</p>\n'
+        '    <p class="section-sub">Ціну фіксую в договорі до початку роботи – за справу або за етап. '
+        'Договір можна укласти дистанційно, через електронний підпис, тож їхати в офіс не обовʼязково.</p>\n'
+        '    <p class="section-sub">Працюю в Києві та онлайн по всій Україні. Офіс – у Соломʼянському районі, '
+        'просп.&nbsp;Повітряних Сил, 20/1: <a href="advokat-solomianskyi-raion.html">адвокат у Соломʼянському районі</a>.</p>\n'
         '  </section>\n'
+        + LEAD_CTA.replace("{heading}", "Розкажіть, що сталося")
+                  .replace("{sub}", "Опишіть коротко ситуацію – передзвоню того ж робочого дня і скажу, з чого почати.")
+                  .replace("{source}", "Сторінка «Послуги»") + '\n'
         '</main>')
     return (PAGE_SHELL
             .replace("{titletag}", esc("Послуги адвоката у Києві – Олександр Осадько"))
@@ -2289,6 +2301,7 @@ def render_contacts():
         '    <div class="kp-lines">\n'
         '      <div><b>Адреса офісу</b><a href="https://www.google.com/maps?cid=13536866130493159845&hl=uk" target="_blank" rel="noopener">03049, м. Київ, Соломʼянський район, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2</a></div>\n'
         '      <div><b>Графік роботи</b><span>Пн–Пт, 9:00–18:00</span></div>\n'
+        '      <div><b>Район</b><a href="../poslugy/advokat-solomianskyi-raion.html">Адвокат у Соломʼянському районі Києва</a></div>\n'
         '      <div><b>E-mail</b><a href="mailto:adv.osadko@gmail.com">adv.osadko@gmail.com</a></div>\n'
         '    </div>\n'
         f'    <div class="kp-map"><iframe title="Мапа: офіс на просп. Повітряних Сил, 20/1, Київ" loading="lazy" src="{map_src}" referrerpolicy="no-referrer-when-downgrade"></iframe></div>\n'
@@ -2410,6 +2423,10 @@ def render_zbir():
 # ---------- СТОРІНКА «ПРО АДВОКАТА» ----------
 # Хто веде справи (E-E-A-T для Google). Свідоцтво й ЄРАУ – лише в розмітці Person,
 # на сторінці їх не показуємо.
+# НДІ на сторінці «Про адвоката»: вмикати лише за рішенням власника сайту.
+ABOUT_NDI = os.environ.get("ABOUT_NDI") == "1"
+
+
 def render_about(n_articles=0):
     url = BASE_URL + "pro-advokata/"
     person = author_person_ld()
@@ -2446,6 +2463,15 @@ def render_about(n_articles=0):
         '      </ul>\n'
         '    </div>\n'
         '  </div>\n'
+        '  <h2>Освіта і досвід</h2>\n'
+        '  <ul class="ab2-princ">\n'
+        '    <li><b>Адвокатська практика</b><span>З&nbsp;квітня 2019&nbsp;року – цивільні, господарські, адміністративні справи.</span></li>\n'
+        '    <li><b>Безоплатна правова допомога</b><span>З&nbsp;серпня 2020&nbsp;року – захист у&nbsp;кримінальних провадженнях за&nbsp;дорученням Регіонального центру з&nbsp;надання безоплатної вторинної правової допомоги у&nbsp;місті Києві.</span></li>\n'
+        '    <li><b>Кандидат юридичних наук</b><span>Дисертація 2017&nbsp;року за&nbsp;спеціальністю «Трудове право; право соціального забезпечення».</span></li>\n'
+        '    <li><b>Викладання</b><span>Доцент кафедри цивільного права та процесу Університету державної фіскальної служби України (2019–2020), старший викладач кафедри міжнародного права Національного авіаційного університету (2017–2019).</span></li>\n'
+        + ('    <li><b>Наукова робота</b><span>Науково-дослідний інститут правового забезпечення інноваційного розвитку НАПрН України (2013–2017): наукова експертиза проєктів нормативних актів, статті, участь у&nbsp;підручниках.</span></li>\n' if ABOUT_NDI else '') +
+        '    <li><b>Освіта</b><span>Національний юридичний університет імені Ярослава Мудрого, 2008–2013.</span></li>\n'
+        '  </ul>\n'
         '  <h2>З чим працюю</h2>\n'
         '  <div class="ab2-cards">\n' + cards + '\n  </div>\n'
         '  <h2>Як працюю</h2>\n'
@@ -2567,7 +2593,7 @@ E_CSS_V = "39"
 SITE_JS_V = "16"
 HM_HEADER = '<header class="hm-head solid hm-static" id="top">\n  <div class="hm-c">\n    <a href="{p}" class="hm-brand"><img src="{p}assets/logo-mark.png" alt="Логотип адвоката Осадька" width="34" height="34"><span>Олександр Осадько<small>Адвокат</small></span></a>\n    <nav class="site-nav" id="nav">\n      <a href="{p}pro-advokata/">Про мене</a>\n      <a href="{p}poslugy/">Послуги</a>\n      <a href="{p}vartist/">Вартість</a>\n      <a href="{p}articles/">Статті</a>\n      <a href="{p}kontakty/">Контакти</a>\n      <a class="nav-cta nav-call" href="tel:+380934664443">Подзвонити 093&nbsp;466&nbsp;44&nbsp;43</a>\n      <a class="nav-cta nav-msg js-chat" href="#">Написати в чат</a>\n    </nav>\n    <button type="button" class="hm-tel js-pick" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i>+38 (093) 466 44 43</button>\n    <button type="button" class="hm-tel-m js-pick" aria-label="Звʼязатися з адвокатом" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>\n    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему (день/ніч)">\n      <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>\n      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>\n    </button>\n    <button class="nav-toggle" id="navToggle" aria-label="Відкрити меню" aria-expanded="false">\n      <span></span><span></span><span></span>\n    </button>\n  </div>\n  <div class="hm-cw hm-cw-head">\n      <div class="hm-menu" id="hmMenuHead" role="menu">\n        <a class="hm-opt hm-o-call" role="menuitem" href="tel:+380934664443"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><span><b>Подзвонити</b><em>+38 (093) 466 44 43</em></span></a>\n        <a class="hm-opt hm-o-tg" role="menuitem" href="https://t.me/adv_osadko" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.6l-.4 4 .1-.1 1.3-3.6 8.4-7.6c.4-.3-.1-.5-.6-.2z"/></svg></i><span><b>Telegram</b><em>@adv_osadko</em></span></a>\n        <a class="hm-opt hm-o-vb" role="menuitem" href="viber://chat?number=%2B380934664443"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 1C8.6 1 3.4 1.6 2.6 7.6c-.6 4.4.2 7.7 2.6 9.6v3.6c0 .4.5.6.8.3l2.6-2.6c.9.1 1.9.2 2.9.2 2.8 0 8-.6 8.8-6.6.9-6.6-2.2-11.1-8.9-11.1zm4.8 13.8c-.4.6-1.2 1.2-2 1.1-2.7-.4-5.6-2.7-6.8-5.5-.3-.8.2-1.8.9-2.2.4-.2.8-.1 1.1.2l1 1.4c.2.3.2.8-.1 1.1l-.4.4c.5 1.2 1.4 2.1 2.6 2.6l.4-.4c.3-.3.8-.3 1.1-.1l1.4 1c.3.2.4.7.1 1z"/></svg></i><span><b>Viber</b><em>написати</em></span></a>\n        <a class="hm-opt hm-o-wa" role="menuitem" href="https://wa.me/380934664443" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.548 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.446h.005c6.585 0 11.946-5.359 11.949-11.945a11.821 11.821 0 00-3.479-8.4"/></svg></i><span><b>WhatsApp</b><em>написати</em></span></a>\n      </div>\n  </div>\n</header>'
 
-HM_FOOTER = '<footer class="hm-ft">\n  <div class="hm-c">\n    <div class="hm-cols">\n      <div>\n        <span class="hm-brand"><img src="{p}assets/logo-mark.png" alt="" width="34" height="34" loading="lazy" decoding="async"><span>Олександр Осадько<small>Адвокат</small></span></span>\n        <p class="hm-ft-about">Представництво в судах,<br>консультації та супровід.<br>Київ та вся Україна.</p>\n      </div>\n      <div><h4>Послуги</h4><ul>\n        <li><a href="{p}poslugy/st-130-kupap.html">Ст. 130 КУпАП</a></li>\n        <li><a href="{p}poslugy/rozluchennia.html">Розлучення та аліменти</a></li>\n        <li><a href="{p}poslugy/kryminalnyi-zahyst.html">Кримінальний захист</a></li>\n        <li><a href="{p}poslugy/tsyvilne-pravo.html">Цивільні спори</a></li>\n        <li><a href="{p}poslugy/tck.html">Спори з ТЦК</a></li>\n        <li><a href="{p}poslugy/pensiine-sotsialne.html">Пенсійні спори</a></li>\n      </ul></div>\n      <div><h4>Сайт</h4><ul>\n        <li><a href="{p}pro-advokata/">Про мене</a></li>\n        <li><a href="{p}vartist/">Вартість послуг</a></li>\n        <li><a href="{p}kalkulyator-sudovoho-zboru/">Калькулятор судового збору</a></li>\n        <li><a href="{p}articles/">Статті</a></li>\n        <li><a href="{p}kontakty/">Контакти</a></li>\n        <li><a href="{p}vidguk/">Залишити відгук</a></li>\n      </ul></div>\n      <div><h4>Контакти</h4><ul>\n        <li><a class="hm-ftel" href="tel:+380934664443">+38 (093) 466 44 43</a></li>\n        <li><a class="hm-fi hm-fmail" href="mailto:adv.osadko@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.25-8 5-8-5V6l8 5 8-5v2.25z"/></svg>adv.osadko@gmail.com</a></li>\n        <li class="hm-fi hm-faddr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>03049, м.&nbsp;Київ, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2</span></li>\n        <li class="hm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg>Пн–Пт, 9:00–18:00</li>\n      </ul></div>\n    </div>\n    <div class="hm-bottom"><span>© <span id="year"></span> Адвокат Олександр Осадько</span><a href="{p}privacy/">Політика конфіденційності</a></div>\n  </div>\n</footer>'
+HM_FOOTER = '<footer class="hm-ft">\n  <div class="hm-c">\n    <div class="hm-cols">\n      <div>\n        <span class="hm-brand"><img src="{p}assets/logo-mark.png" alt="" width="34" height="34" loading="lazy" decoding="async"><span>Олександр Осадько<small>Адвокат</small></span></span>\n        <p class="hm-ft-about">Представництво в судах,<br>консультації та супровід.<br>Київ та вся Україна.</p>\n      </div>\n      <div><h4>Послуги</h4><ul>\n        <li><a href="{p}poslugy/st-130-kupap.html">Ст. 130 КУпАП</a></li>\n        <li><a href="{p}poslugy/rozluchennia.html">Розлучення та аліменти</a></li>\n        <li><a href="{p}poslugy/kryminalnyi-zahyst.html">Кримінальний захист</a></li>\n        <li><a href="{p}poslugy/tsyvilne-pravo.html">Цивільні спори</a></li>\n        <li><a href="{p}poslugy/tck.html">Спори з ТЦК</a></li>\n        <li><a href="{p}poslugy/pensiine-sotsialne.html">Пенсійні спори</a></li>\n        <li><a href="{p}poslugy/advokat-solomianskyi-raion.html">Адвокат у Соломʼянському районі</a></li>\n      </ul></div>\n      <div><h4>Сайт</h4><ul>\n        <li><a href="{p}pro-advokata/">Про мене</a></li>\n        <li><a href="{p}vartist/">Вартість послуг</a></li>\n        <li><a href="{p}kalkulyator-sudovoho-zboru/">Калькулятор судового збору</a></li>\n        <li><a href="{p}articles/">Статті</a></li>\n        <li><a href="{p}kontakty/">Контакти</a></li>\n        <li><a href="{p}vidguk/">Залишити відгук</a></li>\n      </ul></div>\n      <div><h4>Контакти</h4><ul>\n        <li><a class="hm-ftel" href="tel:+380934664443">+38 (093) 466 44 43</a></li>\n        <li><a class="hm-fi hm-fmail" href="mailto:adv.osadko@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.25-8 5-8-5V6l8 5 8-5v2.25z"/></svg>adv.osadko@gmail.com</a></li>\n        <li class="hm-fi hm-faddr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>03049, м.&nbsp;Київ, просп.&nbsp;Повітряних Сил, 20/1, оф.&nbsp;2</span></li>\n        <li class="hm-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg>Пн–Пт, 9:00–18:00</li>\n      </ul></div>\n    </div>\n    <div class="hm-bottom"><span>© <span id="year"></span> Адвокат Олександр Осадько</span><a href="{p}privacy/">Політика конфіденційності</a></div>\n  </div>\n</footer>'
 
 
 def restyle_page(html):
@@ -2584,14 +2610,16 @@ def restyle_page(html):
                   lambda _: HM_FOOTER.replace("{p}", p), html, count=1, flags=re.S)
     html = re.sub(r'\n?<div class="fab"[^>]*>.*?class="fab-btn fab-top".*?</button>\s*</div>\n?', "\n", html, flags=re.S)
     html = re.sub(r'\n?<div class="mcta"[^>]*>.*?</div>\n?', "\n", html, flags=re.S)
-    html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/site\.css\?v=\d+">', "", html)
-    html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/e\.css\?v=\d+">', "", html)
-    html = re.sub(r'\s*<script defer src="[^"]*assets/site\.js\?v=\d+"></script>', "", html)
-    html = re.sub(r'(<link rel="stylesheet" href="([^"]*)css/style\.css\?v=\d+">)',
-                  lambda mm: (mm.group(1) + f'\n  <link rel="stylesheet" href="{mm.group(2)}css/site.css?v={SITE_CSS_V}">'
-                              f'\n  <link rel="stylesheet" href="{mm.group(2)}css/e.css?v={E_CSS_V}">'
-                              f'\n  <script defer src="{mm.group(2)}assets/site.js?v={SITE_JS_V}"></script>'),
-                  html, count=1)
+    # Сторінка вже на спільному файлі css/all.css (див. bundle_css) – лінки не чіпаємо.
+    if "css/all.css" not in html:
+        html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/site\.css\?v=\d+">', "", html)
+        html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/e\.css\?v=\d+">', "", html)
+        html = re.sub(r'\s*<script defer src="[^"]*assets/site\.js\?v=\d+"></script>', "", html)
+        html = re.sub(r'(<link rel="stylesheet" href="([^"]*)css/style\.css\?v=\d+">)',
+                      lambda mm: (mm.group(1) + f'\n  <link rel="stylesheet" href="{mm.group(2)}css/site.css?v={SITE_CSS_V}">'
+                                  f'\n  <link rel="stylesheet" href="{mm.group(2)}css/e.css?v={E_CSS_V}">'
+                                  f'\n  <script defer src="{mm.group(2)}assets/site.js?v={SITE_JS_V}"></script>'),
+                      html, count=1)
     if re.search(r'<body(?:\s[^>]*)?>', html) and not re.search(r'<body[^>]*class="[^"]*\bhm\b', html):
         if re.search(r'<body class="', html):
             html = re.sub(r'<body class="', '<body class="hm ', html, count=1)
@@ -2617,6 +2645,111 @@ def restyle_all():
                 f.write(new)
             n += 1
     return n
+
+
+# ---------- ОДИН ФАЙЛ СТИЛІВ ----------
+# css/fonts.css + style.css + site.css + e.css → css/all.css: один запит замість
+# чотирьох, без коментарів і без правил, селектори яких не трапляються ні в
+# розмітці сторінок, ні в скриптах. Вихідні файли лишаються джерелом правок
+# (і їх далі підключають службові сторінки: /dogovir/, /vidguk/, /p/, /webapp/).
+CSS_PARTS = ("fonts.css", "style.css", "site.css", "e.css")
+
+
+def _css_split(css):
+    """Ділить CSS на блоки верхнього рівня: (прелюдія, тіло | None)."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = i
+        while j < n and css[j] not in "{;":
+            j += 1
+        if j >= n:
+            break
+        if css[j] == ";":
+            out.append((css[i:j].strip(), None))
+            i = j + 1
+            continue
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            k += 1
+        out.append((css[i:j].strip(), css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def _css_purge(css, corpus):
+    def used(sel):
+        names = re.findall(r'[.#](-?[A-Za-z_][\w-]*)', re.sub(r'\[[^\]]*\]', '', sel))
+        return all(nm in corpus for nm in names)
+
+    def walk(src):
+        res = []
+        for pre, body in _css_split(src):
+            if body is None:
+                if pre:
+                    res.append(pre + ";")
+            elif pre.startswith(("@media", "@supports", "@layer", "@container")):
+                inner = walk(body)
+                if inner:
+                    res.append(pre + "{" + inner + "}")
+            elif pre.startswith("@"):
+                res.append(pre + "{" + body.strip() + "}")
+            else:
+                keep = [x.strip() for x in re.split(r',(?![^()]*\))', pre) if used(x)]
+                if keep and body.strip():
+                    res.append(",".join(keep) + "{" + body.strip() + "}")
+        return "".join(res)
+    return walk(css)
+
+
+def bundle_css():
+    css = ""
+    for name in CSS_PARTS:
+        with open(os.path.join(ROOT, "css", name), encoding="utf-8") as f:
+            css += f.read() + "\n"
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    pages = (glob.glob(os.path.join(ART, "*.html")) + glob.glob(os.path.join(POSLUGY, "*.html"))
+             + [os.path.join(ROOT, d, "index.html") for d in ("kontakty", "pro-advokata", "kalkulyator-sudovoho-zboru", "vartist", "privacy")]
+             + [os.path.join(ROOT, "404.html"), os.path.join(ROOT, "index.html")])
+    pages = [x for x in pages if os.path.exists(x)]
+    corpus = ""
+    for path in pages + glob.glob(os.path.join(ROOT, "assets", "*.js")) + [os.path.abspath(__file__)]:
+        with open(path, encoding="utf-8") as f:
+            corpus += f.read()
+    css = _css_purge(css, corpus)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css).replace(";}", "}")
+    with open(os.path.join(ROOT, "css", "all.css"), "w", encoding="utf-8") as f:
+        f.write(css)
+    ver = hashlib.md5(css.encode("utf-8")).hexdigest()[:8]
+    link_re = re.compile(r'<link rel="stylesheet" href="([^"]*?)css/(?:fonts|style|site|e|all)\.css\?v=\w+">\s*')
+    n = 0
+    for path in pages:
+        with open(path, encoding="utf-8") as f:
+            html = f.read()
+        if "css/site.css" not in html and "css/all.css" not in html:
+            continue
+        first = link_re.search(html)
+        if not first:
+            continue
+        prefix = "/" if path.endswith("404.html") else first.group(1)
+        indent = html[html.rfind("\n", 0, first.start()) + 1:first.start()]
+        done = []
+
+        def sub(m):
+            if done:
+                return ""
+            done.append(1)
+            return f'<link rel="stylesheet" href="{prefix}css/all.css?v={ver}">\n{indent}'
+        new = link_re.sub(sub, html)
+        if new != html:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            n += 1
+    return n, len(css)
 
 
 def main():
@@ -2693,6 +2826,7 @@ def main():
 
     restyled = restyle_all()
     c1, c2 = update_homepage_count(n)
+    bundled, css_size = bundle_css()
     # Статті з "noindex" не потрапляють у карту сайту й RSS (але лишаються в рубриках).
     indexable = [a for a in arts if not a.get("noindex")]
     write_sitemap(indexable, landings)
@@ -2707,6 +2841,7 @@ def main():
     print(f"Авто-анкорів згенеровано: {auto_anchors}; усього анкорів: {len(LINK_TERMS)}")
     print(f"Оновлено лічильник на головній: секція={c1}, кнопка={c2}")
     print(f"Стиль «E» застосовано до сторінок: {restyled}")
+    print(f"Стилі зібрано в css/all.css: {css_size} байт, сторінок: {bundled}")
     if missing_slug:
         print(f"⚠ Обрані статті відсутні в даних: {missing_slug}")
     print("Готово: articles/, poslugy/, articles/index.html, index.html, sitemap.xml, robots.txt")
