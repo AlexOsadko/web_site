@@ -18,6 +18,7 @@
 Використання:
     python3 tools/build.py
 """
+import hashlib
 import os, re, json, glob, html, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -2230,7 +2231,18 @@ def render_services_index(landings):
         '    <p class="section-sub" style="margin-top:28px">Не знайшли свою ситуацію? '
         'Дивіться <a href="../articles/">статті за темами</a> або '
         '<a href="../kontakty/">напишіть мені</a> – розберемо ваш випадок.</p>\n'
+        '    <h2 class="e-disp e-sit-h">Як я працюю</h2>\n'
+        '    <p class="section-sub">Веду справи особисто – без передачі помічникам чи іншим юристам. '
+        'Перша консультація безкоштовна: до 30 хвилин телефоном, у месенджері чи відеозвʼязком. '
+        'Скажу, чи є перспектива, які документи потрібні та скільки коштуватиме робота.</p>\n'
+        '    <p class="section-sub">Ціну фіксую в договорі до початку роботи – за справу або за етап. '
+        'Договір можна укласти дистанційно, через електронний підпис, тож їхати в офіс не обовʼязково.</p>\n'
+        '    <p class="section-sub">Працюю по всій Україні: консультації та документи – онлайн, у засіданнях беру участь '
+        'особисто або відеозвʼязком. Офіс – у Києві, просп.&nbsp;Повітряних Сил, 20/1.</p>\n'
         '  </section>\n'
+        + LEAD_CTA.replace("{heading}", "Розкажіть, що сталося")
+                  .replace("{sub}", "Опишіть коротко ситуацію – передзвоню того ж робочого дня і скажу, з чого почати.")
+                  .replace("{source}", "Сторінка «Послуги»") + '\n'
         '</main>')
     return (PAGE_SHELL
             .replace("{titletag}", esc("Послуги адвоката у Києві – Олександр Осадько"))
@@ -2446,6 +2458,15 @@ def render_about(n_articles=0):
         '      </ul>\n'
         '    </div>\n'
         '  </div>\n'
+        '  <h2>Освіта і досвід</h2>\n'
+        '  <ul class="ab2-princ">\n'
+        '    <li><b>Адвокатська практика</b><span>З&nbsp;квітня 2019&nbsp;року – цивільні, господарські, адміністративні справи.</span></li>\n'
+        '    <li><b>Безоплатна правова допомога</b><span>З&nbsp;серпня 2020&nbsp;року – захист у&nbsp;кримінальних провадженнях за&nbsp;дорученням Регіонального центру з&nbsp;надання безоплатної вторинної правової допомоги у&nbsp;місті Києві.</span></li>\n'
+        '    <li><b>Кандидат юридичних наук</b><span>Дисертація «Ділова репутація, честь та гідність працівника як обʼєкти захисту в&nbsp;трудовому праві», 2017&nbsp;рік.</span></li>\n'
+        '    <li><b>Викладання</b><span>Доцент кафедри цивільного права та процесу Університету державної фіскальної служби України (2019–2020), старший викладач кафедри міжнародного права Національного авіаційного університету (2017–2019).</span></li>\n'
+        '    <li><b>Наукова робота</b><span>З&nbsp;січня 2024&nbsp;року – старший науковий співробітник відділу дослідження проблем кримінально-виконавчого права Науково-дослідного інституту вивчення проблем злочинності імені академіка В.&nbsp;В.&nbsp;Сташиса НАПрН України. У&nbsp;2013–2017&nbsp;роках – Науково-дослідний інститут правового забезпечення інноваційного розвитку НАПрН України.</span></li>\n'
+        '    <li><b>Освіта</b><span>Національний юридичний університет імені Ярослава Мудрого, 2008–2013.</span></li>\n'
+        '  </ul>\n'
         '  <h2>З чим працюю</h2>\n'
         '  <div class="ab2-cards">\n' + cards + '\n  </div>\n'
         '  <h2>Як працюю</h2>\n'
@@ -2584,14 +2605,16 @@ def restyle_page(html):
                   lambda _: HM_FOOTER.replace("{p}", p), html, count=1, flags=re.S)
     html = re.sub(r'\n?<div class="fab"[^>]*>.*?class="fab-btn fab-top".*?</button>\s*</div>\n?', "\n", html, flags=re.S)
     html = re.sub(r'\n?<div class="mcta"[^>]*>.*?</div>\n?', "\n", html, flags=re.S)
-    html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/site\.css\?v=\d+">', "", html)
-    html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/e\.css\?v=\d+">', "", html)
-    html = re.sub(r'\s*<script defer src="[^"]*assets/site\.js\?v=\d+"></script>', "", html)
-    html = re.sub(r'(<link rel="stylesheet" href="([^"]*)css/style\.css\?v=\d+">)',
-                  lambda mm: (mm.group(1) + f'\n  <link rel="stylesheet" href="{mm.group(2)}css/site.css?v={SITE_CSS_V}">'
-                              f'\n  <link rel="stylesheet" href="{mm.group(2)}css/e.css?v={E_CSS_V}">'
-                              f'\n  <script defer src="{mm.group(2)}assets/site.js?v={SITE_JS_V}"></script>'),
-                  html, count=1)
+    # Сторінка вже на спільному файлі css/all.css (див. bundle_css) – лінки не чіпаємо.
+    if "css/all.css" not in html:
+        html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/site\.css\?v=\d+">', "", html)
+        html = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/e\.css\?v=\d+">', "", html)
+        html = re.sub(r'\s*<script defer src="[^"]*assets/site\.js\?v=\d+"></script>', "", html)
+        html = re.sub(r'(<link rel="stylesheet" href="([^"]*)css/style\.css\?v=\d+">)',
+                      lambda mm: (mm.group(1) + f'\n  <link rel="stylesheet" href="{mm.group(2)}css/site.css?v={SITE_CSS_V}">'
+                                  f'\n  <link rel="stylesheet" href="{mm.group(2)}css/e.css?v={E_CSS_V}">'
+                                  f'\n  <script defer src="{mm.group(2)}assets/site.js?v={SITE_JS_V}"></script>'),
+                      html, count=1)
     if re.search(r'<body(?:\s[^>]*)?>', html) and not re.search(r'<body[^>]*class="[^"]*\bhm\b', html):
         if re.search(r'<body class="', html):
             html = re.sub(r'<body class="', '<body class="hm ', html, count=1)
@@ -2617,6 +2640,111 @@ def restyle_all():
                 f.write(new)
             n += 1
     return n
+
+
+# ---------- ОДИН ФАЙЛ СТИЛІВ ----------
+# css/fonts.css + style.css + site.css + e.css → css/all.css: один запит замість
+# чотирьох, без коментарів і без правил, селектори яких не трапляються ні в
+# розмітці сторінок, ні в скриптах. Вихідні файли лишаються джерелом правок
+# (і їх далі підключають службові сторінки: /dogovir/, /vidguk/, /p/, /webapp/).
+CSS_PARTS = ("fonts.css", "style.css", "site.css", "e.css")
+
+
+def _css_split(css):
+    """Ділить CSS на блоки верхнього рівня: (прелюдія, тіло | None)."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = i
+        while j < n and css[j] not in "{;":
+            j += 1
+        if j >= n:
+            break
+        if css[j] == ";":
+            out.append((css[i:j].strip(), None))
+            i = j + 1
+            continue
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            k += 1
+        out.append((css[i:j].strip(), css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def _css_purge(css, corpus):
+    def used(sel):
+        names = re.findall(r'[.#](-?[A-Za-z_][\w-]*)', re.sub(r'\[[^\]]*\]', '', sel))
+        return all(nm in corpus for nm in names)
+
+    def walk(src):
+        res = []
+        for pre, body in _css_split(src):
+            if body is None:
+                if pre:
+                    res.append(pre + ";")
+            elif pre.startswith(("@media", "@supports", "@layer", "@container")):
+                inner = walk(body)
+                if inner:
+                    res.append(pre + "{" + inner + "}")
+            elif pre.startswith("@"):
+                res.append(pre + "{" + body.strip() + "}")
+            else:
+                keep = [x.strip() for x in re.split(r',(?![^()]*\))', pre) if used(x)]
+                if keep and body.strip():
+                    res.append(",".join(keep) + "{" + body.strip() + "}")
+        return "".join(res)
+    return walk(css)
+
+
+def bundle_css():
+    css = ""
+    for name in CSS_PARTS:
+        with open(os.path.join(ROOT, "css", name), encoding="utf-8") as f:
+            css += f.read() + "\n"
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    pages = (glob.glob(os.path.join(ART, "*.html")) + glob.glob(os.path.join(POSLUGY, "*.html"))
+             + [os.path.join(ROOT, d, "index.html") for d in ("kontakty", "pro-advokata", "kalkulyator-sudovoho-zboru", "vartist", "privacy")]
+             + [os.path.join(ROOT, "404.html"), os.path.join(ROOT, "index.html")])
+    pages = [x for x in pages if os.path.exists(x)]
+    corpus = ""
+    for path in pages + glob.glob(os.path.join(ROOT, "assets", "*.js")) + [os.path.abspath(__file__)]:
+        with open(path, encoding="utf-8") as f:
+            corpus += f.read()
+    css = _css_purge(css, corpus)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css).replace(";}", "}")
+    with open(os.path.join(ROOT, "css", "all.css"), "w", encoding="utf-8") as f:
+        f.write(css)
+    ver = hashlib.md5(css.encode("utf-8")).hexdigest()[:8]
+    link_re = re.compile(r'<link rel="stylesheet" href="([^"]*?)css/(?:fonts|style|site|e|all)\.css\?v=\w+">\s*')
+    n = 0
+    for path in pages:
+        with open(path, encoding="utf-8") as f:
+            html = f.read()
+        if "css/site.css" not in html and "css/all.css" not in html:
+            continue
+        first = link_re.search(html)
+        if not first:
+            continue
+        prefix = "/" if path.endswith("404.html") else first.group(1)
+        indent = html[html.rfind("\n", 0, first.start()) + 1:first.start()]
+        done = []
+
+        def sub(m):
+            if done:
+                return ""
+            done.append(1)
+            return f'<link rel="stylesheet" href="{prefix}css/all.css?v={ver}">\n{indent}'
+        new = link_re.sub(sub, html)
+        if new != html:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            n += 1
+    return n, len(css)
 
 
 def main():
@@ -2693,6 +2821,7 @@ def main():
 
     restyled = restyle_all()
     c1, c2 = update_homepage_count(n)
+    bundled, css_size = bundle_css()
     # Статті з "noindex" не потрапляють у карту сайту й RSS (але лишаються в рубриках).
     indexable = [a for a in arts if not a.get("noindex")]
     write_sitemap(indexable, landings)
@@ -2707,6 +2836,7 @@ def main():
     print(f"Авто-анкорів згенеровано: {auto_anchors}; усього анкорів: {len(LINK_TERMS)}")
     print(f"Оновлено лічильник на головній: секція={c1}, кнопка={c2}")
     print(f"Стиль «E» застосовано до сторінок: {restyled}")
+    print(f"Стилі зібрано в css/all.css: {css_size} байт, сторінок: {bundled}")
     if missing_slug:
         print(f"⚠ Обрані статті відсутні в даних: {missing_slug}")
     print("Готово: articles/, poslugy/, articles/index.html, index.html, sitemap.xml, robots.txt")
