@@ -211,7 +211,7 @@ LANDING_BY_TOPIC = [
 ]
 LANDING_BY_TOPIC[-1] = ([k.replace("_", " ") for k in LANDING_BY_TOPIC[-1][0]], LANDING_BY_TOPIC[-1][1])
 LANDING_FOR_CAT.update({
-    "labor": ("tsyvilne-pravo", "цивільних і трудових спорів"),
+    "labor": ("trudovi-spory", "трудових спорів"),
 })
 
 
