@@ -2025,6 +2025,9 @@ def render_landing(l):
     if l.get("links"):
         more = ('Детальніше про послуги: ' + ' · '.join(
             f'<a href="{x[1]}">{esc(x[0])}</a>' for x in l["links"]) + '.')
+    if l.get("articles"):
+        more += (' Корисні статті: ' + ' · '.join(
+            f'<a href="{x[1]}">{esc(x[0])}</a>' for x in l["articles"]) + '.')
     repl = {
         "{titletag}": seo_title(l["title"]),
         "{title}": esc(l["title"]), "{desc}": esc(l["desc"]),
