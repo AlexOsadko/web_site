@@ -188,7 +188,7 @@ LANDING_FOR_CAT = {
     "military": ("tck", "спорів із ТЦК та питань мобілізації"),
     "social":   ("pensiine-sotsialne", "пенсійних і соціальних спорів"),
     "realty":   ("nerukhomist", "справ про нерухомість"),
-    "business": ("tsyvilne-pravo", "цивільних і договірних спорів"),
+    "business": ("biznes", "супроводу бізнесу й господарських спорів"),
     "process":  ("tsyvilne-pravo", "ведення справ у суді"),
 }
 
