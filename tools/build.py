@@ -199,6 +199,7 @@ LANDING_BY_TOPIC = [
      ("st-130-kupap", "захисту водіїв за ст. 130 КУпАП")),
     ("тцк мобіліз відстрочк повістк влк бронюван".split(), ("tck", "спорів із ТЦК та питань мобілізації")),
     ("пенсі впо субсидія субсидії субсидію інвалідн".split(), ("pensiine-sotsialne", "пенсійних і соціальних спорів")),
+    ("спадк спадщ заповіт spadk spadsh spadsch zapovit".split(), ("spadshchyna", "спадкових справ")),
     ("аліменти аліментів розлучен розірвання шлюбу".split(" ")[:3] + ["розірвання шлюбу"],
      ("rozluchennia", "розлучення та стягнення аліментів")),
 ]
@@ -212,7 +213,9 @@ def landing_for(cat, h1, slug=""):
     for keys, target in LANDING_BY_TOPIC:
         if any(k.lower() in hay for k in keys):
             return target
-    if cat == "auto" and any(k in hay for k in ("дтп", "відшкод", "страхов", "каско", "осцпв", "осаго", "тотал", "ремонт", "неякісн", "яму", "dtp")):
+    if cat == "auto" and any(k in hay for k in ("дтп", "страхов", "каско", "осцпв", "осаго", "тотал", "яму", "dtp", "пошкодження авто", "європротокол")):
+        return ("dtp", "справ про ДТП і відшкодування шкоди")
+    if cat == "auto" and any(k in hay for k in ("відшкод", "ремонт", "неякісн")):
         return ("tsyvilne-pravo", "цивільних спорів і відшкодування шкоди")
     return LANDING_FOR_CAT.get(cat)
 
