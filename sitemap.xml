@@ -42,9 +42,11 @@
   <url><loc>https://osadko.online/articles/dohovir-orendy-kvartyry.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/rozirvannya-dohovoru.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pretenziya.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/podil-maina-podruzhzhya.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/alimenty-na-dytynu.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/alimenty-na-druzhynu.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pozbavlennya-batkivskyh-prav.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/mistse-prozhyvannya-dytyny.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/stiahnennia-zaborhovanosti-alimenty.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/nezakonne-zvilnennya.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/nevyplata-zarplaty.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -88,6 +90,7 @@
   <url><loc>https://osadko.online/articles/podatkova-perevirka.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/kasatsiine-oskarzhennia.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zahyst-personalnyh-danyh.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/opika-pikluvannia.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/kompensatsiia-vidpustka.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/apelyatsiia-na-vyrok.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/rehres-strakhovoi.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -171,13 +174,13 @@
   <url><loc>https://osadko.online/articles/vidmova-strakhovoi-osago.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/skasuvannia-daruvannia.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/orenda-zemelnoi-dilyanky.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/vyselennia-z-zhytla.html</loc><lastmod>2026-08-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/vyselennia-z-zhytla.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/dohovir-pidryadu.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/blokuvannia-podatkovyh-nakladnyh.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/korporatyvnyi-dohovir.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/oskarzhennia-dii-politsii.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/oskarzhennia-publichnyh-zakupivel.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/vidmova-dozvil-zbroya.html</loc><lastmod>2026-08-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/vidmova-dozvil-zbroya.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pilhy-invalidnist.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zabezpechennia-dokaziv.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/skasuvannia-sudovoho-nakazu.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -274,7 +277,7 @@
   <url><loc>https://osadko.online/articles/vstanovlennia-fakty-vyznannya-batkivstva.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pravovyj-status-fizosoby-pidpryyemtsya.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zminy-do-shlyubnoho-dogovoru.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/oskarzhennia-vidmovy-u-perereyestracii-avto.html</loc><lastmod>2026-08-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/oskarzhennia-vidmovy-u-perereyestracii-avto.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vidpovidalnist-za-porushennia-pravyl-tehniky-bezpeky.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/spir-pro-vyznannya-pravochynu-fiktyvnym.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zminy-do-korporatyvnoho-dogovoru.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -294,7 +297,7 @@
   <url><loc>https://osadko.online/articles/dystanciyna-robota-oformlennia.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vyplata-simiam-zahyblyh-viiskovyh.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/ieoselia-pilhova-ipoteka.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/ierobota-hrant-vlasna-sprava.html</loc><lastmod>2026-08-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/ierobota-hrant-vlasna-sprava.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/garantii-mobilizovanoho-pratsivnyka.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/dodatkovi-vytraty-na-dytynu.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/status-osoby-z-invalidnistiu-vnaslidok-viyny.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -347,7 +350,7 @@
   <url><loc>https://osadko.online/articles/emfitevzys-superfitsii.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/okrema-uhvala-sudu.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/yak-dovesty-dodatkovi-vytraty.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/povernennia-prav-pislia-pozbavlennia.html</loc><lastmod>2026-09-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/povernennia-prav-pislia-pozbavlennia.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/oskarzhennia-vlk-prydatnist.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zaboronnyi-prypys-nasylstvo.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/povtorne-keruvannia-spjaninni.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
