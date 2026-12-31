@@ -187,7 +187,7 @@ LANDING_FOR_CAT = {
     "criminal": ("kryminalnyi-zahyst", "кримінального захисту"),
     "military": ("tck", "спорів із ТЦК та питань мобілізації"),
     "social":   ("pensiine-sotsialne", "пенсійних і соціальних спорів"),
-    "realty":   ("tsyvilne-pravo", "цивільних і майнових спорів"),
+    "realty":   ("nerukhomist", "справ про нерухомість"),
     "business": ("tsyvilne-pravo", "цивільних і договірних спорів"),
     "process":  ("tsyvilne-pravo", "ведення справ у суді"),
 }
