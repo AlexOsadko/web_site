@@ -801,3 +801,12 @@ body.hm .hm-ft li.hm-fi { padding: 6px 0; }
   body.hm .hm-ft a.hm-ftel { padding: 2px 0 10px; }
   body.hm .hm-ft li.hm-fi { padding: 5px 0; }
 }
+
+/* Результат калькулятора в темній темі: світлий текст на темній картці */
+:root[data-theme="dark"] .zb-res { background: #2e3d82; border: 1px solid #5363b8; color: #fff; }
+/* Пам'ятки: картки заповнюють висоту колонки поруч із формою */
+@media (min-width: 981px) {
+  body.home .hm-mbox { align-items: stretch; }
+  body.home .hm-mbox > div:first-child { display: flex; }
+  body.home .magnet-cards { flex: 1; grid-auto-rows: 1fr; }
+}

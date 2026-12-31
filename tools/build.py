@@ -684,7 +684,7 @@ LEAD_CTA = """  <section class="lead-cta" id="consult">
         <p class="form-note">Передзвоню того ж робочого дня. Номер – лише для звʼязку.</p>
         <div class="form-ok">Дякую! Заявку надіслано – передзвоню того ж робочого дня.</div>
       </form>
-      <p class="lead-cta-or">Або подзвоніть: <a href="tel:+380934664443">093&nbsp;466&nbsp;44&nbsp;43</a> · <button type="button" class="lead-cta-msg js-pick" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead">написати в месенджер</button></p>
+      <p class="lead-cta-or">Або подзвоніть: <a href="tel:+380934664443">+38&nbsp;(093)&nbsp;466&nbsp;44&nbsp;43</a> · <button type="button" class="lead-cta-msg js-pick" aria-haspopup="true" aria-expanded="false" aria-controls="hmMenuHead">написати в месенджер</button></p>
     </div>
   </section>
   <script defer src="../assets/lead-form.js?v=3"></script>"""
