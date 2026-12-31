@@ -21,6 +21,9 @@
 - Абз. 2 ч. 3 ст. 549 ЦК: пеня за прострочення грошового зобов’язання — подвійна облікова ставка НБУ за законом (з серпня 2025).
 - Новий Закон про ОСЦПВ № 3720-IX (з 01.01.2025): ліміт за майно 250 000 грн на потерпілого; рішення страховика 60/90 днів; заява про виплату — 1 рік (майно), 3 роки (здоров’я); пряме врегулювання (ст. 19).
 - Ч. 1 ст. 233 КЗпП: тримісячний строк для вимог про зарплату визнано неконституційним (Рішення КСУ № 1-р/2025 від 11.12.2025).
+- Житловий кодекс втратив чинність, крім ст. 31–42, 43–46, 47–49, 51–53, 57–60, 71, 72, 127–132-2 (Закон № 4751-IX від 13.01.2026 «Про основні засади житлової політики», текст: law/zhytlpol.txt). Виселення: ст. 33 цього Закону, ст. 825, 826, 405, 406 ЦК, ст. 40 Закону «Про іпотеку». Статті з посиланнями на ЖК (ст. 109, 116 тощо) треба переписати.
+- єРобота: прийом заяв на мікрогранти (до 250 тис.) – до 01.08.2026; чинний Порядок надання грантів на започаткування або масштабування власної справи (постанова КМУ № 616 від 15.05.2026): 100–300 тис. і 500 тис.–1,5 млн грн.
+- Ст. 126 КУпАП: ч. 4 – керування позбавленим права, штраф 1 200 НМДГ; ч. 5 – повторно, 2 400 НМДГ і позбавлення на 5–7 років.
 - Судовий збір 2026: прожитковий мінімум 3 328 грн.
 - Позовна давність: п. 19 Прикінцевих положень ЦК (зупинення на час війни) виключено Законом № 4434-IX; з 04.09.2025 давність знову спливає.
 - За договором позики (кредиту) у воєнний стан і 30 днів після нього 3 % річних, інфляційні й неустойку не нараховують (п. 18 Прикінцевих положень ЦК; ВС 13.03.2024 № 350/711/22).
@@ -118,7 +121,7 @@
 - [x] okrema-uhvala-sudu (18.12.2026, партія 15)
 - [x] oskarzhennia-publichnyh-zakupivel (27.12.2026, партія 33)
 - [x] stvorennia-osbb (18.12.2026, партія 15)
-- [ ] vidmova-dozvil-zbroya (admin, показів 5)
+- [x] vidmova-dozvil-zbroya (31.12.2026, партія 50)
 - [x] vidmova-u-vydachi-zahranpasporta (28.12.2026, партія 37)
 - [x] daruvannya-neruhomosti (18.12.2026, партія 15)
 - [x] ponovlennya-protsesualnogo-stroku (18.12.2026, партія 15)
@@ -137,7 +140,7 @@
 - [x] zabezpechennia-dokaziv (19.12.2026, партія 16)
 - [x] zapovit (20.12.2026, партія 17)
 - [x] dozvil-na-pratsevlashtuvannia-inozemtsiv (27.12.2026, партія 34)
-- [ ] ierobota-hrant-vlasna-sprava (business, показів 1)
+- [x] ierobota-hrant-vlasna-sprava (31.12.2026, партія 50)
 - [x] kompensatsiia-vidpustka (20.12.2026, партія 17)
 - [x] spadkovi-borhy (20.12.2026, партія 17)
 - [x] spadkuvannia-za-zakonom (20.12.2026, партія 17)
@@ -182,7 +185,7 @@
 - [x] vidstoronennia-vid-roboty (22.12.2026, партія 21)
 - [x] vykonavche-provadzhennya (23.12.2026, партія 22)
 - [x] vyplaty-vpo (30.12.2026, партія 42 – перенаправлено на prava-vpo-vyplaty)
-- [ ] vyselennia-z-zhytla ()
+- [x] vyselennia-z-zhytla (31.12.2026, партія 50)
 - [x] yak-podaty-pozov (23.12.2026, партія 22)
 - [x] zabezpechennya-pozovu (23.12.2026, партія 22)
 - [x] zahyst-personalnyh-danyh (28.12.2026, партія 37)
@@ -215,12 +218,12 @@
 - [ ] `dohovir-faktorynhu` (12 / 56.33) – відкладено: не знайдено текст Закону «Про факторинг» (ст. 1077 ЦК у ред. Закону № 4863-IX відсилає до нього; ст. 1078–1086 виключено)
 - [x] korporatyvnyi-dohovir (16.12.2026, партія 13)
 - [x] zmina-sposobu-vykonannia-rishennya (16.12.2026, партія 13)
-- [ ] `pravovyj-rezhym-dachi` (10 / 6.7)
+- [ ] `pravovyj-rezhym-dachi` (10 / 6.7) – відкладено 31.12.2026: потрібні постанова про переведення дачних будинків у жилі та норми про реєстрацію місця проживання
 - [x] dohovir-doruchennia (16.12.2026, партія 13)
 - [x] vidpovidalnist-za-porushennia-pravyl-pozhezhnoi-bezpeky (17.12.2026, партія 14)
 - [x] trudovyi-dohovir-strokovyi (17.12.2026, партія 14)
 - [x] zastava-zapobizhnyi-zahid (17.12.2026, партія 14)
-- [ ] `rozmytnennia-avto` (6 / 8.33)
+- [ ] `rozmytnennia-avto` (6 / 8.33) – відкладено 31.12.2026: потрібні Митний тариф і ставки акцизу ПКУ, звірити окремо
 - [x] nadurochna-robota-oplata (17.12.2026, партія 14)
 - [x] zminy-do-korporatyvnoho-dogovoru (17.12.2026, партія 14)
 
@@ -244,8 +247,8 @@
 - [x] vidpovidalnist-za-nesplatu-podatkiv (29.12.2026, партія 39)
 - [x] vidpovidalnist-za-porushennia-tyshi-vnochi (29.12.2026, партія 40)
 - [x] dii-pry-pidozri-spjaninnia (28.12.2026, партія 37 – перенаправлено на ogljad-na-spjaninnja)
-- [ ] `oskarzhennia-vidmovy-u-perereyestracii-avto` (auto)
-- [ ] `povernennia-prav-pislia-pozbavlennia` (auto)
+- [x] oskarzhennia-vidmovy-u-perereyestracii-avto (31.12.2026, партія 50)
+- [x] povernennia-prav-pislia-pozbavlennia (31.12.2026, партія 50)
 - [x] vidpovidalnist-za-keruvannya-u-netverezomu-stani (28.12.2026, партія 38)
 - [x] dohovir-lizynhu (29.12.2026, партія 39)
 - [x] likvidatsiya-pidpryyemstva (28.12.2026, партія 36 – перенаправлено на likvidaciya-tovarystva-poryadok)
@@ -404,9 +407,9 @@
 - [x] alimenty-na-druzhynu (31.12.2026, партія 49)
 - [x] alimenty-na-dytynu (31.12.2026, партія 49)
 - [x] dodatkovi-vytraty-na-dytynu (31.12.2026, партія 49)
-- [ ] `mistse-prozhyvannya-dytyny` (family)
-- [ ] `opika-pikluvannia` (family)
-- [ ] `podil-maina-podruzhzhya` (family)
+- [x] mistse-prozhyvannya-dytyny (31.12.2026, партія 50)
+- [x] opika-pikluvannia (31.12.2026, партія 50)
+- [x] podil-maina-podruzhzhya (31.12.2026, партія 50)
 - [ ] `rozluchennia-zaochno-onlain` (family)
 - [ ] `shlyubnyi-dohovir` (family)
 - [ ] `usynovlennia-dytyny` (family)
