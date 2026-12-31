@@ -222,6 +222,8 @@ def landing_for(cat, h1, slug=""):
         return ("dtp", "справ про ДТП і відшкодування шкоди")
     if cat == "auto" and any(k in hay for k in ("відшкод", "ремонт", "неякісн")):
         return ("tsyvilne-pravo", "цивільних спорів і відшкодування шкоди")
+    if cat == "auto" and any(k in hay for k in ("штраф", "постанов", "позбавлення прав", "позбавлення водійських", "122", "124", "евакуац", "паркув", "камер", "shtraf", "pozbavlennya-prav")):
+        return ("administratyvni-pravoporushennia", "оскарження штрафів і захисту від позбавлення прав")
     return LANDING_FOR_CAT.get(cat)
 
 
