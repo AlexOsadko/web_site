@@ -376,15 +376,15 @@
 - [x] dohovir-postachannya (31.12.2026, партія 46)
 - [x] perevirka-kontragenta (31.12.2026, партія 46)
 - [x] podatkova-perevirka (31.12.2026, партія 46)
-- [ ] `reyestratsiia-torhovoi-marky` (business)
-- [ ] `reyestratsiya-fop` (business)
-- [ ] `subsydiarna-vidpovidalnist` (business)
-- [ ] `vidpovidalnist-pereviznyka-za-vantazh` (business)
-- [ ] `vykhid-uchasnyka-tov` (business)
-- [ ] `borg-za-komunalku` (civil)
-- [ ] `borh-za-akt-vykonanih-robit` (civil)
+- [x] reyestratsiia-torhovoi-marky (31.12.2026, партія 47)
+- [x] reyestratsiya-fop (31.12.2026, партія 47)
+- [x] subsydiarna-vidpovidalnist (31.12.2026, партія 47)
+- [x] vidpovidalnist-pereviznyka-za-vantazh (31.12.2026, партія 47)
+- [x] vykhid-uchasnyka-tov (31.12.2026, партія 47)
+- [x] borg-za-komunalku (31.12.2026, партія 47)
+- [x] borh-za-akt-vykonanih-robit (31.12.2026, партія 47)
 - [x] poruka-za-kredytom (30.12.2026, партія 45)
-- [ ] `pozovna-davnist` (civil)
+- [x] pozovna-davnist (31.12.2026, партія 47)
 - [ ] `pretenziya` (civil)
 - [ ] `restrukturyzatsiia-borhu` (civil)
 - [ ] `spadkuvannia-kryptovalyuty` (civil)
@@ -472,3 +472,4 @@
 - [ ] `vyznannia-inozemnoho-dyploma` (social)
 
 Примітка 28.12.2026: Житловий кодекс втратив чинність, крім окремих статей (31–42, 43–46, 47–49, 51–53, 57–60, 71, 72, 127–132-2). Статті про виселення, користування житлом, приватизацію житла писати лише після звірки з новим законом.
+- Партія 47: ЦК ч. 3 ст. 549 у чинній редакції встановлює законну пеню за грошове прострочення – подвійна облікова ставка НБУ (договором можна менше). ПКМУ № 206 (ред. 22.05.2026): заборони пені/відключень – лише громади з переліку територій бойових дій/окупації або пошкоджене житло. Субсидіарна відповідальність при банкрутстві тепер у ст. 67-1 – 67-3 КзПБ (обовʼязок звернутися – 3 місяці, ч. 6 ст. 34). Військовий збір ФОП: 1–2 групи 10 % МЗП/міс., 3 група 1 % доходу (пп. 1.3 п. 16-1 підрозд. 10 розд. XX ПКУ).
