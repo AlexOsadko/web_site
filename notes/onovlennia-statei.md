@@ -385,17 +385,17 @@
 - [x] borh-za-akt-vykonanih-robit (31.12.2026, партія 47)
 - [x] poruka-za-kredytom (30.12.2026, партія 45)
 - [x] pozovna-davnist (31.12.2026, партія 47)
-- [ ] `pretenziya` (civil)
-- [ ] `restrukturyzatsiia-borhu` (civil)
-- [ ] `spadkuvannia-kryptovalyuty` (civil)
-- [ ] `spadkuvannia-maina-za-kordonom` (civil)
+- [x] pretenziya (31.12.2026, партія 48)
+- [x] restrukturyzatsiia-borhu (31.12.2026, партія 48)
+- [x] spadkuvannia-kryptovalyuty (31.12.2026, партія 48)
+- [x] spadkuvannia-maina-za-kordonom (31.12.2026, партія 48)
 - [x] sudovyi-nakaz (30.12.2026, партія 45)
-- [ ] `vidpovidalnist-za-nespravnyj-tovar` (civil)
-- [ ] `vidpovidalnist-za-poshkodzhennya-chuzhoho-majna` (civil)
-- [ ] `vidshkoduvannia-za-zatoplennia-kvartyry` (civil)
-- [ ] `vidshkoduvannya-shkody` (civil)
-- [ ] `zaborhovanist-za-komunalni-poslugy` (civil)
-- [ ] `zahyst-spozhyvachiv` (civil)
+- [x] vidpovidalnist-za-nespravnyj-tovar (31.12.2026, партія 48)
+- [x] vidpovidalnist-za-poshkodzhennya-chuzhoho-majna (31.12.2026, партія 48)
+- [x] vidshkoduvannia-za-zatoplennia-kvartyry (31.12.2026, партія 48 – дубль, перенаправлено на zatoplennia-kvartyry)
+- [x] vidshkoduvannya-shkody (31.12.2026, партія 48)
+- [x] zaborhovanist-za-komunalni-poslugy (31.12.2026, партія 48 – дубль, перенаправлено на borg-za-komunalku)
+- [x] zahyst-spozhyvachiv (31.12.2026, партія 48)
 - [ ] `domashnie-nasylstvo` (criminal)
 - [ ] `prava-svidka` (criminal)
 - [ ] `tsyvilnyi-pozov-u-kryminalnomu` (criminal)
@@ -473,3 +473,4 @@
 
 Примітка 28.12.2026: Житловий кодекс втратив чинність, крім окремих статей (31–42, 43–46, 47–49, 51–53, 57–60, 71, 72, 127–132-2). Статті про виселення, користування житлом, приватизацію житла писати лише після звірки з новим законом.
 - Партія 47: ЦК ч. 3 ст. 549 у чинній редакції встановлює законну пеню за грошове прострочення – подвійна облікова ставка НБУ (договором можна менше). ПКМУ № 206 (ред. 22.05.2026): заборони пені/відключень – лише громади з переліку територій бойових дій/окупації або пошкоджене житло. Субсидіарна відповідальність при банкрутстві тепер у ст. 67-1 – 67-3 КзПБ (обовʼязок звернутися – 3 місяці, ч. 6 ст. 34). Військовий збір ФОП: 1–2 групи 10 % МЗП/міс., 3 група 1 % доходу (пп. 1.3 п. 16-1 підрозд. 10 розд. XX ПКУ).
+- Партія 48: Закон «Про віртуальні активи» № 2074-IX чинності не набрав (чекає змін до ПКУ); цифрові речі – ст. 177, 179-1 ЦК. Новий Закон про захист прав споживачів (2023) чинності не набрав – діє Закон 1991 р. (1023-XII). Спадкування з іноземним елементом – ст. 70–72 Закону про МПрП (2709-IV, ред. 30.07.2026). Реструктуризація споживчого кредиту – ст. 17 Закону про споживче кредитування.

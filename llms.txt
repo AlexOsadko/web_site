@@ -29,7 +29,7 @@
 
 ## Статті за темами
 
-- [Цивільні справи та борги](https://osadko.online/articles/civil.html): 62 статті
+- [Цивільні справи та борги](https://osadko.online/articles/civil.html): 60 статей
 - [Сімейні справи](https://osadko.online/articles/family.html): 40 статей
 - [Трудові спори](https://osadko.online/articles/labor.html): 35 статей
 - [Кримінальні справи](https://osadko.online/articles/criminal.html): 26 статей
