@@ -61,7 +61,17 @@ AUTHOR = {
     "license_date": "01.04.2019",        # дата видачі
     "license_by": "Рада адвокатів Черкаської області",  # рішення від 01.04.2019 № 247
     "erau_url": "https://erau.unba.org.ua/profile/68567",  # запис у Єдиному реєстрі адвокатів України
-    "sameAs": ["https://t.me/adv_osadko", "https://www.instagram.com/adv.osadko/"],
+    "sameAs": ["https://t.me/adv_osadko", "https://www.instagram.com/adv.osadko/",
+               "https://orcid.org/0009-0004-2537-9798",
+               "https://scholar.google.com.ua/citations?user=kdFq9ugAAAAJ"],
+    # Наукова складова – лише для розмітки schema.org (Person)
+    "institute": "Науково-дослідний інститут вивчення проблем злочинності імені академіка В. В. Сташиса НАПрН України",
+    "institute_url": "https://ivpz.kh.ua/",
+    "institute_role": "Старший науковий співробітник",
+    "alumni": ["Національний юридичний університет імені Ярослава Мудрого",
+               "Науково-дослідний інститут правового забезпечення інноваційного розвитку НАПрН України"],
+    "thesis": "Ділова репутація, честь та гідність працівника як обʼєкти захисту в трудовому праві",
+    "thesis_year": "2017",
 }
 
 
@@ -85,8 +95,20 @@ def author_person_ld():
     if AUTHOR.get("degree"):
         deg = {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree",
                "name": AUTHOR["degree"][0].upper() + AUTHOR["degree"][1:]}
+        if AUTHOR.get("thesis"):
+            deg["educationalLevel"] = "PhD"
+            deg["dateCreated"] = AUTHOR["thesis_year"]
+            deg["about"] = {"@type": "Thesis", "name": AUTHOR["thesis"], "inLanguage": "uk",
+                            "datePublished": AUTHOR["thesis_year"]}
         p["honorificSuffix"] = AUTHOR["degree_short"].replace("\u00a0", " ")
         p["hasCredential"] = [p["hasCredential"], deg] if p.get("hasCredential") else deg
+    if AUTHOR.get("institute"):
+        p["affiliation"] = {"@type": "ResearchOrganization", "name": AUTHOR["institute"],
+                            "url": AUTHOR["institute_url"]}
+        p["hasOccupation"] = [{"@type": "Occupation", "name": AUTHOR["job"]},
+                              {"@type": "Occupation", "name": AUTHOR["institute_role"]}]
+    if AUTHOR.get("alumni"):
+        p["alumniOf"] = [{"@type": "EducationalOrganization", "name": n} for n in AUTHOR["alumni"]]
     return p
 
 
