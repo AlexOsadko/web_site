@@ -44,7 +44,7 @@
 - [Кримінальні справи](https://osadko.online/articles/criminal.html): 26 статей
 - [Військове право та мобілізація](https://osadko.online/articles/military.html): 25 статей
 - [ДТП та автоправо](https://osadko.online/articles/auto.html): 32 статті
-- [Нерухомість і спадщина](https://osadko.online/articles/realty.html): 43 статті
+- [Нерухомість і спадщина](https://osadko.online/articles/realty.html): 42 статті
 - [Бізнес і господарські спори](https://osadko.online/articles/business.html): 39 статей
 - [Адміністративні спори з держорганами](https://osadko.online/articles/admin.html): 29 статей
 - [Пенсійні та соціальні виплати](https://osadko.online/articles/social.html): 26 статей
