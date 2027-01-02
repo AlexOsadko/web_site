@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://osadko.online/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://osadko.online/articles/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://osadko.online/kontakty/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://osadko.online/pro-advokata/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://osadko.online/kalkulyator-sudovoho-zboru/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/vartist/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://osadko.online/articles/</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://osadko.online/kontakty/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://osadko.online/pro-advokata/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://osadko.online/kalkulyator-sudovoho-zboru/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/vartist/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/privacy/</loc><lastmod>2026-07-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://osadko.online/poslugy/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/poslugy/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/poslugy/rozluchennia.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://osadko.online/poslugy/batkivski-prava-alimenty.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://osadko.online/poslugy/podil-maina-podruzhzhia.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -24,17 +24,17 @@
   <url><loc>https://osadko.online/poslugy/biznes.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://osadko.online/poslugy/tck.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://osadko.online/poslugy/advokat-solomianskyi-raion.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://osadko.online/articles/civil.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/family.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/labor.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/criminal.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/military.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/auto.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/realty.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/business.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/admin.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/social.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://osadko.online/articles/process.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/civil.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/family.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/labor.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/criminal.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/military.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/auto.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/realty.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/business.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/admin.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/social.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/process.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/rozpyska-pro-pozyku.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/sudovyi-nakaz.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pozovna-davnist.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -117,7 +117,9 @@
   <url><loc>https://osadko.online/articles/uhoda-pro-vyznannya-vynuvatosti.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vydil-chastky-v-neruhomosti.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/oskarzhennia-podatkovyh-povidomlen-rishen.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/vidstrochka-mobilizatsiya.html</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/szch-vidpovidalnist.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/oskarzhennia-tck.html</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vyplaty-viyskovym-ubd.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/administratyvnyi-pozov.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/bezdiyalnist-organu.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -197,6 +199,7 @@
   <url><loc>https://osadko.online/articles/obstavyny-pom-yakshennia.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/amnistiya.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/prava-svidka.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/neyavka-do-tck.html</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/hroshove-zabezpechennia-viyskovyh.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/evakuatsiya-avto.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/keruvannia-bez-prav.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -301,6 +304,7 @@
   <url><loc>https://osadko.online/articles/vidpovidalnist-za-poshkodzhennya-chuzhoho-majna.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/oskarzhennia-vidmovy-u-vidpustci.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vidpovidalnist-za-porushennia-pravyl-pozhezhnoi-bezpeky.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/vidshkoduvannia-za-vtratu-goduvalnyka.html</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vidpovidalnist-za-porushennia-dogovoru-darunku.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/vidpovidalnist-za-nesvoyechasne-vykonannya-robit.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/zminy-do-kolektyvnoho-dogovoru.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -346,6 +350,7 @@
   <url><loc>https://osadko.online/articles/vidnovlennia-vtrachenyh-dokumentiv.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/stvorennia-osbb.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/komendantska-godyna-vidpovidalnist.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://osadko.online/articles/viyskovyi-oblik-zhinok.html</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/pravovyi-status-volontera.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/kredytni-piljgy-viyskovosluzhbovtsia.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://osadko.online/articles/elektronnyi-sud-podannia-dokumentiv.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
